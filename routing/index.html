@@ -737,21 +737,21 @@
             <a href="../engines/" data-route="engines/" class="ae-btn-outline">Explore All 42 Engines &rarr;</a>
           </div>
 
-          <div class="ae-kpi-grid" aria-label="Routing Telemetry KPIs">
-            <div class="ae-kpi-card">
-              <div class="ae-kpi-val ae-kpi-val--cyan">0 Tokens</div>
+          <div class="ae-kpi-grid bento-grid" aria-label="Routing Telemetry KPIs">
+            <div class="ae-kpi-card bento-card col-span-3">
+              <div class="ae-kpi-val ae-kpi-val--cyan" data-count-target="0" data-count-suffix=" Tokens">0 Tokens</div>
               <div class="ae-kpi-label">Client BigInt Primality &amp; Rho Offload</div>
             </div>
-            <div class="ae-kpi-card">
-              <div class="ae-kpi-val">&lt;380ms</div>
+            <div class="ae-kpi-card bento-card col-span-3">
+              <div class="ae-kpi-val" data-count-target="380" data-count-prefix="&lt;" data-count-suffix="ms">&lt;380ms</div>
               <div class="ae-kpi-label">Gemini Flash + Groq Dual-Pass Ensurance</div>
             </div>
-            <div class="ae-kpi-card">
-              <div class="ae-kpi-val ae-kpi-val--cyan">100% Exact</div>
+            <div class="ae-kpi-card bento-card bento-daylight col-span-3">
+              <div class="ae-kpi-val ae-kpi-val--cyan" data-count-target="100" data-count-suffix="% Exact">100% Exact</div>
               <div class="ae-kpi-label">Deterministic NumPy + SymPy Proof Check</div>
             </div>
-            <div class="ae-kpi-card">
-              <div class="ae-kpi-val ae-kpi-val--violet">0 Raw Keys</div>
+            <div class="ae-kpi-card bento-card col-span-3">
+              <div class="ae-kpi-val ae-kpi-val--violet" data-count-target="0" data-count-suffix=" Raw Keys">0 Raw Keys</div>
               <div class="ae-kpi-label">Stateless Cloudflare Worker + Firebase JWT Proxy</div>
             </div>
           </div>
@@ -839,6 +839,18 @@
             </div>
           </div>
 
+          <div class="ae-flow-connector" aria-hidden="true" style="margin-bottom: 12px;">
+            <svg class="ae-flow-svg" viewBox="0 0 600 18" preserveAspectRatio="none">
+              <line class="ae-flow-track" x1="12" y1="9" x2="588" y2="9" />
+              <line class="ae-flow-pulse ae-flow-pulse--cyan" x1="12" y1="9" x2="588" y2="9" />
+              <circle cx="12" cy="9" r="3" fill="var(--accent-sky)" />
+              <circle cx="150" cy="9" r="3" fill="var(--accent-mint)" />
+              <circle cx="300" cy="9" r="3" fill="var(--accent-mint)" />
+              <circle cx="450" cy="9" r="3" fill="var(--accent-lavender)" />
+              <circle cx="588" cy="9" r="3" fill="var(--accent-sky)" />
+            </svg>
+          </div>
+
           <div id="stepper-logs" class="ae-log-box" aria-live="polite"></div>
         </div>
       </section>
@@ -856,8 +868,8 @@
             </div>
           </div>
 
-          <div class="ae-bigint-grid">
-            <div class="ae-card ae-flex-col-between" style="gap: 18px;">
+          <div class="ae-bigint-grid bento-grid">
+            <div class="ae-card bento-card ae-flex-col-between col-span-7" style="gap: 18px;">
               <div>
                 <label for="bigint-input" style="display: block; font-size: 0.875rem; font-weight: 600; color: var(--text-primary); margin-bottom: 8px;">
                   Enter Integer N (&le; 22 digits for instant browser factorization)
@@ -892,7 +904,7 @@
               </div>
             </div>
 
-            <div class="ae-card ae-flex-col-between" style="gap: 14px;" aria-live="polite">
+            <div class="ae-card bento-card bento-daylight ae-flex-col-between col-span-5" style="gap: 14px;" aria-live="polite">
               <div>
                 <div class="font-mono" style="font-size: 0.74rem; color: var(--text-secondary); margin-bottom: 6px;">
                   LOCAL DETERMINISTIC OUTPUT
@@ -901,7 +913,7 @@
                   COMPOSITE (Pollard Rho Split)
                 </div>
 
-                <div style="padding: 14px; border-radius: var(--radius-md); background-color: var(--bg-canvas); border: 1px solid var(--border-subtle); margin-bottom: 12px;">
+                <div class="ae-spec-cell" style="margin-bottom: 12px;">
                   <div style="font-size: 0.74rem; color: var(--text-secondary); margin-bottom: 4px;">Prime Factorization</div>
                   <div id="bigint-factors" class="font-mono" style="font-size: 0.92rem; color: var(--text-primary); word-break: break-all;"></div>
                 </div>
@@ -930,8 +942,8 @@
             </div>
           </div>
 
-          <div class="ae-layer-grid">
-            <article id="gemini" class="ae-layer-card">
+          <div class="ae-layer-grid bento-grid">
+            <article id="gemini" class="ae-layer-card bento-card col-span-4">
               <div>
                 <div class="flex items-center justify-between gap-2" style="display: flex; justify-content: space-between; margin-bottom: 10px;">
                   <span class="ae-dd-num">01</span>
@@ -949,7 +961,7 @@
               </div>
             </article>
 
-            <article id="groq" class="ae-layer-card">
+            <article id="groq" class="ae-layer-card bento-card col-span-4">
               <div>
                 <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
                   <span class="ae-dd-num">02</span>
@@ -967,7 +979,7 @@
               </div>
             </article>
 
-            <article id="qwen-math" class="ae-layer-card">
+            <article id="qwen-math" class="ae-layer-card bento-card col-span-4">
               <div>
                 <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
                   <span class="ae-dd-num ae-dd-num--violet">03</span>
@@ -985,7 +997,7 @@
               </div>
             </article>
 
-            <article id="claude" class="ae-layer-card">
+            <article id="claude" class="ae-layer-card bento-card col-span-4">
               <div>
                 <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
                   <span class="ae-dd-num ae-dd-num--violet">04</span>
@@ -1003,7 +1015,7 @@
               </div>
             </article>
 
-            <article id="numpy-sympy" class="ae-layer-card">
+            <article id="numpy-sympy" class="ae-layer-card bento-card bento-daylight col-span-5">
               <div>
                 <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
                   <span class="ae-dd-num ae-dd-num--cyan">05</span>
@@ -1021,7 +1033,7 @@
               </div>
             </article>
 
-            <article id="client-bigint" class="ae-layer-card">
+            <article id="client-bigint" class="ae-layer-card bento-card col-span-3">
               <div>
                 <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
                   <span class="ae-dd-num ae-dd-num--cyan">06</span>
@@ -1064,8 +1076,8 @@
             </button>
           </div>
 
-          <div class="ae-edge-flow">
-            <div class="ae-edge-stage">
+          <div class="ae-edge-flow bento-grid">
+            <div class="ae-edge-stage bento-card col-span-3">
               <div class="font-mono" style="font-size: 0.72rem; color: var(--accent-emerald); margin-bottom: 6px;">STAGE 01</div>
               <h3 style="font-size: 0.94rem; font-weight: 600; color: var(--text-primary); margin-bottom: 4px;">GitHub Pages Static Bundle</h3>
               <p style="font-size: 0.8rem; color: var(--text-secondary); line-height: 1.5;">
@@ -1073,7 +1085,7 @@
               </p>
             </div>
 
-            <div class="ae-edge-stage">
+            <div class="ae-edge-stage bento-card col-span-3">
               <div class="font-mono" style="font-size: 0.72rem; color: var(--accent-emerald); margin-bottom: 6px;">STAGE 02</div>
               <h3 style="font-size: 0.94rem; font-weight: 600; color: var(--text-primary); margin-bottom: 4px;">Firebase Short-Lived JWT</h3>
               <p style="font-size: 0.8rem; color: var(--text-secondary); line-height: 1.5;">
@@ -1081,7 +1093,7 @@
               </p>
             </div>
 
-            <div class="ae-edge-stage">
+            <div class="ae-edge-stage bento-card col-span-3">
               <div class="font-mono" style="font-size: 0.72rem; color: var(--accent-cyan); margin-bottom: 6px;">STAGE 03</div>
               <h3 style="font-size: 0.94rem; font-weight: 600; color: var(--text-primary); margin-bottom: 4px;">Cloudflare Worker Edge Proxy</h3>
               <p style="font-size: 0.8rem; color: var(--text-secondary); line-height: 1.5;">
@@ -1089,13 +1101,24 @@
               </p>
             </div>
 
-            <div class="ae-edge-stage">
+            <div class="ae-edge-stage bento-card col-span-3">
               <div class="font-mono" style="font-size: 0.72rem; color: var(--accent-violet); margin-bottom: 6px;">STAGE 04</div>
               <h3 style="font-size: 0.94rem; font-weight: 600; color: var(--text-primary); margin-bottom: 4px;">Model Sandboxes &amp; 24h JSONL Scrub</h3>
               <p style="font-size: 0.8rem; color: var(--text-secondary); line-height: 1.5;">
                 Runs LLM + SymPy verification and schedules ComplianceGuard AI 24-hour Zero-PII JSONL scrubbing.
               </p>
             </div>
+          </div>
+
+          <div class="ae-flow-connector" aria-hidden="true" style="margin-bottom: 16px;">
+            <svg class="ae-flow-svg" viewBox="0 0 600 18" preserveAspectRatio="none">
+              <line class="ae-flow-track" x1="12" y1="9" x2="588" y2="9" />
+              <line class="ae-flow-pulse" x1="12" y1="9" x2="588" y2="9" />
+              <circle cx="12" cy="9" r="3" fill="var(--accent-mint)" />
+              <circle cx="204" cy="9" r="3" fill="var(--accent-mint)" />
+              <circle cx="396" cy="9" r="3" fill="var(--accent-sky)" />
+              <circle cx="588" cy="9" r="3" fill="var(--accent-lavender)" />
+            </svg>
           </div>
 
           <div id="wire-payload-box" class="ae-card" hidden>
@@ -1329,6 +1352,8 @@
       </div>
     </div>
 
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
     <script src="../assets/js/app.js" defer></script>
     <script src="../assets/js/routing.js" defer></script>
   </body>

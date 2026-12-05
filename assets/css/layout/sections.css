@@ -11,24 +11,20 @@
   max-width: var(--container-max);
   margin-left: auto;
   margin-right: auto;
-  padding-left: 24px;
-  padding-right: 24px;
-}
-
-@media (max-width: 640px) {
-  .ae-container {
-    padding-left: 16px;
-    padding-right: 16px;
-  }
+  padding-inline: var(--section-pad-x);
 }
 
 .ae-section {
   position: relative;
-  padding: 72px 0;
+  padding: var(--section-pad-y) var(--section-pad-x);
+}
+
+.ae-section > .ae-container {
+  padding-inline: 0;
 }
 
 .ae-section--alt {
-  background: linear-gradient(180deg, rgba(12, 21, 32, 0.94) 0%, var(--bg-band) 50%, rgba(12, 21, 32, 0.94) 100%);
+  background: linear-gradient(180deg, rgba(10, 17, 29, 0.94) 0%, var(--bg-band) 50%, rgba(10, 17, 29, 0.94) 100%);
   border-top: 1px solid transparent;
   border-bottom: 1px solid transparent;
 }
@@ -57,12 +53,6 @@
 
 .ae-section--alt::after {
   bottom: 0;
-}
-
-@media (max-width: 768px) {
-  .ae-section {
-    padding: 48px 0;
-  }
 }
 
 .ae-section-head {
@@ -704,5 +694,129 @@
 @media (max-width: 620px) {
   .ae-legal-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
+   12-Column Asymmetric Bento Grid System (Fluid Clamp & Responsive Collapse)
+   ========================================================================== */
+.bento-grid,
+.bento-grid.ae-hero-grid,
+.bento-grid.ae-kpi-grid,
+.bento-grid.ae-breakdown-bar,
+.bento-grid.ae-charter-banner,
+.bento-grid.ae-matrix-grid,
+.bento-grid.ae-sim-grid,
+.bento-grid.ae-quota-grid,
+.bento-grid.ae-bigint-grid,
+.bento-grid.ae-layer-grid,
+.bento-grid.ae-edge-flow,
+.bento-grid.ae-subsite-panel,
+.bento-grid.ae-plans-grid,
+.bento-grid.ae-academy-grid,
+.bento-grid.ae-academy-tiers,
+.bento-grid.ae-payg-grid,
+.bento-grid.ae-meter-split,
+.bento-grid.ae-genome-grid,
+.bento-grid.ae-hardlock-grid,
+.bento-grid.ae-softpinch-grid,
+.bento-grid.ae-vault-split,
+.bento-grid.ae-legal-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--bento-gap);
+  align-items: stretch;
+}
+
+.col-span-12 { grid-column: span 12; }
+.col-span-8 { grid-column: span 8; }
+.col-span-7 { grid-column: span 7; }
+.col-span-6 { grid-column: span 6; }
+.col-span-5 { grid-column: span 5; }
+.col-span-4 { grid-column: span 4; }
+.col-span-3 { grid-column: span 3; }
+.col-span-2 { grid-column: span 2; }
+.row-span-2 { grid-row: span 2; }
+
+@media (max-width: 1024px) {
+  .bento-grid,
+  .bento-grid.ae-hero-grid,
+  .bento-grid.ae-kpi-grid,
+  .bento-grid.ae-breakdown-bar,
+  .bento-grid.ae-charter-banner,
+  .bento-grid.ae-matrix-grid,
+  .bento-grid.ae-sim-grid,
+  .bento-grid.ae-quota-grid,
+  .bento-grid.ae-bigint-grid,
+  .bento-grid.ae-layer-grid,
+  .bento-grid.ae-edge-flow,
+  .bento-grid.ae-subsite-panel,
+  .bento-grid.ae-plans-grid,
+  .bento-grid.ae-academy-grid,
+  .bento-grid.ae-academy-tiers,
+  .bento-grid.ae-payg-grid,
+  .bento-grid.ae-meter-split,
+  .bento-grid.ae-genome-grid,
+  .bento-grid.ae-hardlock-grid,
+  .bento-grid.ae-softpinch-grid,
+  .bento-grid.ae-vault-split,
+  .bento-grid.ae-legal-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .col-span-12,
+  .col-span-8,
+  .col-span-7,
+  .col-span-6,
+  .col-span-5 {
+    grid-column: span 2;
+  }
+
+  .col-span-4,
+  .col-span-3,
+  .col-span-2 {
+    grid-column: span 1;
+  }
+
+  .row-span-2 {
+    grid-row: auto;
+  }
+}
+
+@media (max-width: 640px) {
+  .bento-grid,
+  .bento-grid.ae-hero-grid,
+  .bento-grid.ae-kpi-grid,
+  .bento-grid.ae-breakdown-bar,
+  .bento-grid.ae-charter-banner,
+  .bento-grid.ae-matrix-grid,
+  .bento-grid.ae-sim-grid,
+  .bento-grid.ae-quota-grid,
+  .bento-grid.ae-bigint-grid,
+  .bento-grid.ae-layer-grid,
+  .bento-grid.ae-edge-flow,
+  .bento-grid.ae-subsite-panel,
+  .bento-grid.ae-plans-grid,
+  .bento-grid.ae-academy-grid,
+  .bento-grid.ae-academy-tiers,
+  .bento-grid.ae-payg-grid,
+  .bento-grid.ae-meter-split,
+  .bento-grid.ae-genome-grid,
+  .bento-grid.ae-hardlock-grid,
+  .bento-grid.ae-softpinch-grid,
+  .bento-grid.ae-vault-split,
+  .bento-grid.ae-legal-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .col-span-12,
+  .col-span-8,
+  .col-span-7,
+  .col-span-6,
+  .col-span-5,
+  .col-span-4,
+  .col-span-3,
+  .col-span-2 {
+    grid-column: span 1;
   }
 }

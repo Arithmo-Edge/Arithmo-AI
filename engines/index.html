@@ -771,50 +771,50 @@
             <a href="#lifecycle-timeline" class="ae-btn-outline">Phase I–IV Timeline &rarr;</a>
           </div>
 
-          <nav class="ae-breakdown-bar" aria-label="42-Engine Cluster Breakdown">
-            <a href="#personal-guild" class="ae-breakdown-pill" data-jump-cluster="personal-guild">
+          <nav class="ae-breakdown-bar bento-grid" aria-label="42-Engine Cluster Breakdown">
+            <a href="#personal-guild" class="ae-breakdown-pill bento-card col-span-3" data-jump-cluster="personal-guild">
               <div class="ae-breakdown-top">
-                <span class="ae-breakdown-num">2</span>
+                <span class="ae-breakdown-num" data-count-target="2">2</span>
                 <span class="ae-breakdown-idx">CLUSTER 01</span>
               </div>
               <span class="ae-breakdown-label">Personal &amp; Guild Mentors</span>
             </a>
 
-            <a href="#foundation-models" class="ae-breakdown-pill" data-jump-cluster="foundation-models">
+            <a href="#foundation-models" class="ae-breakdown-pill bento-card col-span-3" data-jump-cluster="foundation-models">
               <div class="ae-breakdown-top">
-                <span class="ae-breakdown-num ae-breakdown-num--violet">2</span>
+                <span class="ae-breakdown-num ae-breakdown-num--violet" data-count-target="2">2</span>
                 <span class="ae-breakdown-idx">CLUSTER 02</span>
               </div>
               <span class="ae-breakdown-label">Hybrid Foundation Models</span>
             </a>
 
-            <a href="#qprt4-guardians" class="ae-breakdown-pill" data-jump-cluster="qprt4-guardians">
+            <a href="#qprt4-guardians" class="ae-breakdown-pill bento-card bento-daylight col-span-6" data-jump-cluster="qprt4-guardians">
               <div class="ae-breakdown-top">
-                <span class="ae-breakdown-num">24</span>
+                <span class="ae-breakdown-num" data-count-target="24">24</span>
                 <span class="ae-breakdown-idx">CLUSTER 03</span>
               </div>
               <span class="ae-breakdown-label">QPRT-4 Guardians</span>
             </a>
 
-            <a href="#question-forge" class="ae-breakdown-pill" data-jump-cluster="question-forge">
+            <a href="#question-forge" class="ae-breakdown-pill bento-card col-span-6" data-jump-cluster="question-forge">
               <div class="ae-breakdown-top">
-                <span class="ae-breakdown-num ae-breakdown-num--cyan">12</span>
+                <span class="ae-breakdown-num ae-breakdown-num--cyan" data-count-target="12">12</span>
                 <span class="ae-breakdown-idx">CLUSTER 04</span>
               </div>
               <span class="ae-breakdown-label">Question-Forge &amp; Anti-LLM</span>
             </a>
 
-            <a href="#alert-ai" class="ae-breakdown-pill" data-jump-cluster="alert-ai">
+            <a href="#alert-ai" class="ae-breakdown-pill bento-card col-span-3" data-jump-cluster="alert-ai">
               <div class="ae-breakdown-top">
-                <span class="ae-breakdown-num ae-breakdown-num--amber">1</span>
+                <span class="ae-breakdown-num ae-breakdown-num--amber" data-count-target="1">1</span>
                 <span class="ae-breakdown-idx">CLUSTER 05</span>
               </div>
               <span class="ae-breakdown-label">Arithmo Alert AI</span>
             </a>
 
-            <a href="#headquarters-ai" class="ae-breakdown-pill" data-jump-cluster="headquarters-ai">
+            <a href="#headquarters-ai" class="ae-breakdown-pill bento-card col-span-3" data-jump-cluster="headquarters-ai">
               <div class="ae-breakdown-top">
-                <span class="ae-breakdown-num ae-breakdown-num--violet">1</span>
+                <span class="ae-breakdown-num ae-breakdown-num--violet" data-count-target="1">1</span>
                 <span class="ae-breakdown-idx">CLUSTER 06</span>
               </div>
               <span class="ae-breakdown-label">Headquarters AI</span>
@@ -2462,8 +2462,8 @@
             </button>
           </div>
 
-          <div class="ae-subsite-panel" aria-live="polite">
-            <div>
+          <div class="ae-subsite-panel bento-grid bento-card" aria-live="polite">
+            <div class="col-span-5">
               <h3 id="subsite-title" style="font-size: 1.15rem; font-weight: 700; color: var(--text-primary);">
                 Subsite #8 · Personal Arena &amp; Socratic Mentor
               </h3>
@@ -2483,7 +2483,7 @@
               </div>
             </div>
 
-            <div>
+            <div class="col-span-7">
               <div class="ae-spec-kicker" style="margin-bottom: 10px;">PRIMARY ORCHESTRATED ENGINES</div>
               <div id="subsite-engines-list" class="ae-mapped-list"></div>
             </div>
@@ -2526,7 +2526,7 @@
             </button>
           </div>
 
-          <div class="ae-phase-panel" aria-live="polite">
+          <div class="ae-phase-panel bento-card bento-daylight" aria-live="polite">
             <div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px;">
               <h3 id="phase-code" style="font-size: 1.15rem; font-weight: 700; color: var(--text-primary);">
                 Phase I · Pre-Exam Ingestion &amp; Forge Calibration
@@ -2828,6 +2828,8 @@
       </div>
     </div>
 
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
     <script src="../assets/js/app.js" defer></script>
     <script src="../assets/js/engines.js" defer></script>
   </body>

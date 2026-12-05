@@ -27,6 +27,7 @@ body {
   flex-direction: column;
   background-color: var(--bg-canvas);
   color: var(--text-primary);
+  font-size: clamp(0.925rem, 1vw, 1.05rem);
   overflow-x: hidden;
   letter-spacing: 0.005em;
 }

@@ -736,9 +736,9 @@
       <!-- SECTION 1: Hero & Live 5-Tier Routing Visualizer -->
       <section class="ae-hero">
         <div class="ae-container">
-          <div class="ae-hero-grid">
+          <div class="ae-hero-grid bento-grid">
             <!-- Left Column -->
-            <div>
+            <div class="col-span-7">
               <div class="ae-hero-pill">
                 <span class="ae-pulse-dot" style="color: var(--accent-emerald);" aria-hidden="true"></span>
                 <span>Olympiad Edge · Official 42-Engine AI &amp; QPRT-4 Specification</span>
@@ -778,7 +778,7 @@
             </div>
 
             <!-- Right Column: Interactive Animated Routing Node Card -->
-            <div class="ae-router-card" aria-label="Interactive 5-Tier Routing Visualizer">
+            <div class="ae-router-card bento-card col-span-5" aria-label="Interactive 5-Tier Routing Visualizer">
               <div class="ae-router-head">
                 <span class="ae-router-title">
                   Live 5-Tier Routing Pipeline
@@ -854,9 +854,39 @@
                 </div>
               </div>
 
+              <div class="ae-flow-connector" aria-hidden="true">
+                <svg class="ae-flow-svg" viewBox="0 0 360 18" preserveAspectRatio="none">
+                  <line class="ae-flow-track" x1="8" y1="9" x2="352" y2="9" />
+                  <line class="ae-flow-pulse" x1="8" y1="9" x2="352" y2="9" />
+                  <circle cx="8" cy="9" r="3" fill="var(--accent-mint)" />
+                  <circle cx="122" cy="9" r="3" fill="var(--accent-mint)" />
+                  <circle cx="238" cy="9" r="3" fill="var(--accent-lavender)" />
+                  <circle cx="352" cy="9" r="3" fill="var(--accent-sky)" />
+                </svg>
+              </div>
+
               <div id="hero-router-trace" class="ae-router-trace" aria-live="polite">
                 Route: Client -&gt; Cloudflare Worker -&gt; Gemini Flash/Pro (1x) + Groq Ensurance (100% cross-check) -&gt; NumPy/SymPy Sandbox exit VERIFIED_EXACT.
               </div>
+            </div>
+          </div>
+
+          <div class="ae-kpi-grid bento-grid" aria-label="Core Architecture Telemetry KPIs">
+            <div class="ae-kpi-card bento-card bento-daylight col-span-3">
+              <div class="ae-kpi-val" data-count-target="42" data-count-suffix=" Engines">42 Engines</div>
+              <div class="ae-kpi-label">2 + 2 + 24 + 12 + 1 + 1 Micro-Agent Core</div>
+            </div>
+            <div class="ae-kpi-card bento-card col-span-3">
+              <div class="ae-kpi-val ae-kpi-val--cyan" data-count-target="100" data-count-suffix=" ELO Tiers">100 ELO Tiers</div>
+              <div class="ae-kpi-label">60 Arena Titles + Track #19 HQ Merit</div>
+            </div>
+            <div class="ae-kpi-card bento-card col-span-3">
+              <div class="ae-kpi-val ae-kpi-val--violet" data-count-target="0" data-count-suffix=" Raw Keys">0 Raw Keys</div>
+              <div class="ae-kpi-label">Stateless Cloudflare Worker + JWT Proxy</div>
+            </div>
+            <div class="ae-kpi-card bento-card col-span-3">
+              <div class="ae-kpi-val" data-count-target="380" data-count-prefix="&lt;" data-count-suffix="ms">&lt;380ms</div>
+              <div class="ae-kpi-label">Gemini + Groq 100% Ensurance SLA</div>
             </div>
           </div>
         </div>
@@ -878,8 +908,8 @@
             </a>
           </div>
 
-          <div class="ae-matrix-grid" role="group" aria-label="6 Engine Clusters">
-            <button type="button" class="ae-cluster-card" data-cluster-id="mentors" aria-pressed="false">
+          <div class="ae-matrix-grid bento-grid" role="group" aria-label="6 Engine Clusters">
+            <button type="button" class="ae-cluster-card bento-card col-span-3" data-cluster-id="mentors" aria-pressed="false">
               <div class="ae-cluster-top">
                 <div class="ae-cluster-count-wrap">
                   <span class="ae-card-icon" aria-hidden="true">
@@ -895,7 +925,7 @@
               </div>
             </button>
 
-            <button type="button" class="ae-cluster-card" data-cluster-id="foundation" aria-pressed="false">
+            <button type="button" class="ae-cluster-card bento-card col-span-3" data-cluster-id="foundation" aria-pressed="false">
               <div class="ae-cluster-top">
                 <div class="ae-cluster-count-wrap">
                   <span class="ae-card-icon ae-card-icon--violet" aria-hidden="true">
@@ -911,7 +941,7 @@
               </div>
             </button>
 
-            <button type="button" class="ae-cluster-card is-selected" data-cluster-id="qprt4" aria-pressed="true">
+            <button type="button" class="ae-cluster-card bento-card col-span-6 is-selected" data-cluster-id="qprt4" aria-pressed="true">
               <div class="ae-cluster-top">
                 <div class="ae-cluster-count-wrap">
                   <span class="ae-card-icon" aria-hidden="true">
@@ -927,7 +957,7 @@
               </div>
             </button>
 
-            <button type="button" class="ae-cluster-card" data-cluster-id="forge" aria-pressed="false">
+            <button type="button" class="ae-cluster-card bento-card col-span-6" data-cluster-id="forge" aria-pressed="false">
               <div class="ae-cluster-top">
                 <div class="ae-cluster-count-wrap">
                   <span class="ae-card-icon ae-card-icon--cyan" aria-hidden="true">
@@ -943,7 +973,7 @@
               </div>
             </button>
 
-            <button type="button" class="ae-cluster-card" data-cluster-id="alert" aria-pressed="false">
+            <button type="button" class="ae-cluster-card bento-card col-span-3" data-cluster-id="alert" aria-pressed="false">
               <div class="ae-cluster-top">
                 <div class="ae-cluster-count-wrap">
                   <span class="ae-card-icon ae-card-icon--amber" aria-hidden="true">
@@ -959,7 +989,7 @@
               </div>
             </button>
 
-            <button type="button" class="ae-cluster-card" data-cluster-id="headquarters" aria-pressed="false">
+            <button type="button" class="ae-cluster-card bento-card col-span-3" data-cluster-id="headquarters" aria-pressed="false">
               <div class="ae-cluster-top">
                 <div class="ae-cluster-count-wrap">
                   <span class="ae-card-icon ae-card-icon--violet" aria-hidden="true">
@@ -976,7 +1006,7 @@
             </button>
           </div>
 
-          <div class="ae-cluster-detail" aria-live="polite">
+          <div class="ae-cluster-detail bento-card bento-daylight" aria-live="polite">
             <div class="ae-cluster-detail-head">
               <div>
                 <h3 id="cluster-detail-title" style="font-size: 1.05rem; font-weight: 700; color: var(--text-primary);">
@@ -1009,9 +1039,9 @@
             </div>
           </div>
 
-          <div class="ae-sim-grid">
+          <div class="ae-sim-grid bento-grid">
             <!-- Left Controls -->
-            <div class="ae-card ae-sim-controls">
+            <div class="ae-card bento-card ae-sim-controls col-span-5">
               <div>
                 <div class="ae-elo-row">
                   <label for="sim-elo-slider" class="ae-card-label-row" style="font-size: 0.875rem; font-weight: 600; color: var(--text-primary);">
@@ -1069,7 +1099,7 @@
             </div>
 
             <!-- Right Telemetry Output -->
-            <div class="ae-card ae-flex-col-between">
+            <div class="ae-card bento-card ae-flex-col-between col-span-7">
               <div>
                 <div class="ae-card-head-row" style="margin-bottom: 12px;">
                   <div class="ae-card-label-row" style="font-size: 0.84rem; font-weight: 600; color: var(--text-primary);">
@@ -1179,8 +1209,8 @@
           </div>
 
           <!-- 4-Card Tier Access + Canonical Track #19 HQ Merit Ranks -->
-          <div class="ae-quota-grid">
-            <div class="ae-quota-card">
+          <div class="ae-quota-grid bento-grid">
+            <div class="ae-quota-card bento-card col-span-3">
               <div>
                 <div class="ae-card-head-row">
                   <span class="font-mono" style="font-size: 0.75rem; color: var(--text-secondary);">FREE TIER</span>
@@ -1199,7 +1229,7 @@
               </div>
             </div>
 
-            <div class="ae-quota-card">
+            <div class="ae-quota-card bento-card col-span-3">
               <div>
                 <div class="ae-card-head-row">
                   <span class="font-mono" style="font-size: 0.75rem; color: var(--accent-emerald);">PLUS TIER</span>
@@ -1218,7 +1248,7 @@
               </div>
             </div>
 
-            <div class="ae-quota-card">
+            <div class="ae-quota-card bento-card col-span-3">
               <div>
                 <div class="ae-card-head-row">
                   <span class="font-mono" style="font-size: 0.75rem; color: var(--accent-cyan);">PRO &amp; PRO+ PRIORITY</span>
@@ -1238,7 +1268,7 @@
               </div>
             </div>
 
-            <div class="ae-quota-card ae-quota-card--highlight">
+            <div class="ae-quota-card bento-card ae-quota-card--highlight col-span-3">
               <div>
                 <div class="ae-card-head-row">
                   <span class="font-mono" style="font-size: 0.75rem; color: var(--accent-violet);">SINGULARITY &amp; SOVEREIGN</span>
@@ -1313,7 +1343,7 @@
             </a>
           </div>
 
-          <div id="qprt-lock-card" class="ae-lock-card">
+          <div id="qprt-lock-card" class="ae-lock-card bento-card">
             <div class="ae-lock-head">
               <div class="ae-card-label-row">
                 <span class="ae-card-icon ae-card-icon--amber" aria-hidden="true">
@@ -1599,6 +1629,8 @@
       </div>
     </div>
 
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
     <script src="./assets/js/app.js" defer></script>
     <script src="./assets/js/overview.js" defer></script>
   </body>

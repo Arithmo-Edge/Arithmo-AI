@@ -3,14 +3,14 @@
    ========================================================================== */
 
 .ae-card {
-  background: var(--bg-glass);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid var(--border-hairline);
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
   border-radius: var(--radius-lg);
-  padding: 24px;
-  box-shadow: var(--shadow-card);
-  transition: transform var(--duration-normal) var(--ease-settle),
+  padding: clamp(1.15rem, 2vw, 1.5rem);
+  box-shadow: var(--glass-shadow);
+  transition: transform 320ms var(--ease-spring),
     border-color var(--duration-normal) var(--ease-settle),
     box-shadow var(--duration-normal) var(--ease-settle);
 }
@@ -71,20 +71,20 @@
   position: relative;
   overflow: hidden;
   text-align: left;
-  background: var(--bg-glass);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid var(--border-hairline);
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
   border-radius: var(--radius-lg);
-  padding: 20px;
+  padding: clamp(1.1rem, 1.8vw, 1.35rem);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   gap: 14px;
-  box-shadow: var(--shadow-card);
-  transition: transform var(--duration-normal) var(--ease-settle),
+  box-shadow: var(--glass-shadow);
+  transition: transform 320ms var(--ease-spring),
     border-color var(--duration-normal) var(--ease-settle),
-    background-color var(--duration-normal) var(--ease-settle),
+    background var(--duration-normal) var(--ease-settle),
     box-shadow var(--duration-normal) var(--ease-settle);
 }
 
@@ -188,26 +188,26 @@
 }
 
 .ae-cluster-name {
-  font-size: 1rem;
+  font-size: clamp(1.1rem, 1.4vw, 1.35rem);
   font-weight: 600;
   color: var(--text-primary);
   margin-bottom: 4px;
 }
 
 .ae-cluster-summary {
-  font-size: 0.82rem;
+  font-size: 0.84rem;
   color: var(--text-secondary);
   line-height: 1.5;
 }
 
 .ae-cluster-detail {
   margin-top: 22px;
-  background: var(--bg-glass);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
   border: 1px solid rgba(52, 211, 153, 0.42);
   border-radius: var(--radius-lg);
-  padding: 22px;
+  padding: clamp(1.15rem, 2vw, 1.5rem);
   box-shadow: var(--shadow-dropdown);
 }
 
@@ -240,18 +240,18 @@
 
 /* Quota Cards (Overview Section 4) */
 .ae-quota-card {
-  background: var(--bg-glass);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid var(--border-hairline);
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
   border-radius: var(--radius-lg);
-  padding: 20px;
+  padding: clamp(1.1rem, 1.8vw, 1.35rem);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   gap: 12px;
-  box-shadow: var(--shadow-card);
-  transition: transform var(--duration-normal) var(--ease-settle),
+  box-shadow: var(--glass-shadow);
+  transition: transform 320ms var(--ease-spring),
     border-color var(--duration-normal) var(--ease-settle),
     box-shadow var(--duration-normal) var(--ease-settle);
 }
@@ -331,26 +331,26 @@
 
 /* Routing Layers, Edge Flow & Engine Cards (/routing/, /engines/) */
 .ae-layer-card {
-  background: var(--bg-glass);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid var(--border-hairline);
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
   border-radius: var(--radius-lg);
-  padding: 22px;
+  padding: clamp(1.15rem, 1.9vw, 1.45rem);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   gap: 14px;
-  box-shadow: var(--shadow-card);
-  transition: transform var(--duration-normal) var(--ease-settle),
+  box-shadow: var(--glass-shadow);
+  transition: transform 320ms var(--ease-spring),
     border-color var(--duration-normal) var(--ease-settle),
     box-shadow var(--duration-normal) var(--ease-settle);
 }
 
 .ae-layer-card:hover {
-  transform: translateY(-3px);
-  border-color: rgba(56, 189, 248, 0.45);
-  box-shadow: var(--shadow-card-hover);
+  transform: translateY(-4px) scale(1.005);
+  border-color: rgba(56, 189, 248, 0.48);
+  box-shadow: var(--glass-shadow-hover);
 }
 
 .ae-edge-stage,
@@ -384,20 +384,19 @@
 
 .ae-engine-card {
   scroll-margin-top: 96px;
-  background: var(--bg-glass);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid var(--border-hairline);
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
   border-radius: var(--radius-lg);
   padding: 18px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   gap: 14px;
-  box-shadow: var(--shadow-card);
-  transition: transform var(--duration-normal) var(--ease-settle),
+  box-shadow: var(--glass-shadow);
+  transition: transform 320ms var(--ease-spring),
     border-color var(--duration-normal) var(--ease-settle),
-    background-color var(--duration-normal) var(--ease-settle),
     box-shadow var(--duration-normal) var(--ease-settle);
 }
 
@@ -406,10 +405,9 @@
 }
 
 .ae-engine-card:hover {
-  transform: translateY(-3px);
-  border-color: rgba(52, 211, 153, 0.45);
-  background-color: rgba(22, 36, 54, 0.92);
-  box-shadow: var(--shadow-card-hover);
+  transform: translateY(-4px) scale(1.005);
+  border-color: rgba(52, 211, 153, 0.48);
+  box-shadow: var(--glass-shadow-hover);
 }
 
 .ae-engine-card:target {
@@ -433,7 +431,7 @@
 }
 
 .ae-engine-name {
-  font-size: 1rem;
+  font-size: clamp(1.05rem, 1.3vw, 1.25rem);
   font-weight: 700;
   color: var(--text-primary);
   margin-bottom: 6px;
@@ -482,35 +480,35 @@
 
 /* Usage, Plans, Merit & PAYG Cards (/usage/) */
 .ae-plan-card {
-  background: var(--bg-glass);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid var(--border-hairline);
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
   border-radius: var(--radius-lg);
-  padding: 22px;
+  padding: clamp(1.15rem, 1.9vw, 1.45rem);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   gap: 18px;
-  box-shadow: var(--shadow-card);
-  transition: transform var(--duration-normal) var(--ease-settle),
+  box-shadow: var(--glass-shadow);
+  transition: transform 320ms var(--ease-spring),
     border-color var(--duration-normal) var(--ease-settle),
     box-shadow var(--duration-normal) var(--ease-settle);
 }
 
 .ae-plan-card:hover {
-  transform: translateY(-3px);
-  border-color: rgba(52, 211, 153, 0.45);
-  box-shadow: var(--shadow-card-hover);
+  transform: translateY(-4px) scale(1.005);
+  border-color: rgba(52, 211, 153, 0.48);
+  box-shadow: var(--glass-shadow-hover);
 }
 
 .ae-plan-card--featured {
   border-color: rgba(167, 139, 250, 0.52);
-  background: linear-gradient(180deg, rgba(139, 92, 246, 0.12) 0%, rgba(17, 29, 44, 0.86) 100%);
+  background: linear-gradient(145deg, rgba(167, 139, 250, 0.16) 0%, rgba(17, 29, 44, 0.72) 100%);
 }
 
 .ae-plan-name {
-  font-size: 1.08rem;
+  font-size: clamp(1.1rem, 1.4vw, 1.35rem);
   font-weight: 700;
   color: var(--text-primary);
   margin-bottom: 6px;
@@ -730,4 +728,187 @@
   font-family: var(--font-mono);
   font-size: 0.72rem;
   color: var(--text-muted);
+}
+
+/* ==========================================================================
+   Dark + Light Hybrid Glassmorphic Bento Cards & Pointer Spotlight Sheen
+   ========================================================================== */
+.bento-card {
+  position: relative;
+  overflow: hidden;
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--glass-shadow);
+  transition: transform 320ms var(--ease-spring),
+    border-color var(--duration-normal) var(--ease-settle),
+    box-shadow var(--duration-normal) var(--ease-settle);
+}
+
+.bento-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    520px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    rgba(255, 255, 255, 0.14),
+    rgba(52, 211, 153, 0.06) 36%,
+    transparent 65%
+  );
+  opacity: var(--spotlight-opacity, 0);
+  transition: opacity 260ms ease;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.bento-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.bento-card:hover {
+  transform: translateY(-4px) scale(1.005);
+  border-color: rgba(255, 255, 255, 0.24);
+  box-shadow: var(--glass-shadow-hover);
+}
+
+.bento-card h3,
+.ae-card h3 {
+  font-size: clamp(1.1rem, 1.4vw, 1.35rem);
+  line-height: 1.28;
+}
+
+/* Preserve accent backgrounds for featured/selected dark glass cards */
+.ae-cluster-card.bento-card.is-selected {
+  border-color: var(--accent-mint);
+  background: linear-gradient(155deg, rgba(16, 185, 129, 0.16) 0%, rgba(12, 20, 34, 0.86) 100%);
+}
+
+.ae-quota-card--highlight.bento-card,
+.ae-plan-card--featured.bento-card {
+  border-color: rgba(167, 139, 250, 0.52);
+  background: linear-gradient(145deg, rgba(167, 139, 250, 0.16) 0%, rgba(17, 29, 44, 0.72) 100%);
+}
+
+/* High-Contrast Daylight Glass Highlight Cards (Hybrid Dark+Light Architecture) */
+.bento-daylight,
+.ae-card--daylight,
+.ae-kpi-card--daylight {
+  --text-primary: #0F172A;
+  --text-secondary: #334155;
+  --text-muted: #475569;
+  --accent-mint: #047857;
+  --accent-emerald: #059669;
+  --accent-sky: #0369A1;
+  --accent-cyan: #0284C7;
+  --accent-lavender: #6D28D9;
+  --accent-violet: #7C3AED;
+  --accent-gold: #B45309;
+  --accent-amber: #D97706;
+  --accent-red: #B91C1C;
+  --border-hairline: rgba(15, 23, 42, 0.14);
+  --border-subtle: rgba(15, 23, 42, 0.12);
+  --border-strong: rgba(15, 23, 42, 0.24);
+  background: var(--daylight-bg);
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  border: 1px solid var(--daylight-border);
+  box-shadow: var(--daylight-shadow);
+  color: #0F172A;
+}
+
+.bento-daylight.bento-card::before {
+  background: radial-gradient(
+    520px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    rgba(255, 255, 255, 0.65),
+    rgba(16, 185, 129, 0.08) 38%,
+    transparent 65%
+  );
+}
+
+.bento-daylight:hover,
+.ae-card--daylight:hover,
+.ae-kpi-card--daylight:hover {
+  border-color: #FFFFFF;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.96), 0 28px 54px -16px rgba(2, 6, 12, 0.65), 0 0 0 1px rgba(5, 150, 105, 0.35);
+}
+
+.bento-daylight .ae-subsite-row,
+.bento-daylight .ae-verdict-box,
+.bento-daylight .ae-engine-chip,
+.bento-daylight .ae-lock-pane,
+.bento-daylight .ae-edge-stage,
+.bento-daylight .ae-nudge-card,
+.bento-daylight .ae-spec-cell,
+.bento-daylight .ae-phase-step,
+.bento-daylight .ae-path-node {
+  background-color: rgba(255, 255, 255, 0.76);
+  border-color: rgba(15, 23, 42, 0.14);
+  color: #0F172A;
+}
+
+.bento-daylight .ae-dd-num {
+  background: rgba(5, 150, 105, 0.12);
+  border-color: rgba(4, 120, 87, 0.28);
+  color: #047857;
+}
+
+.bento-daylight .ae-dd-num--cyan {
+  background: rgba(3, 105, 161, 0.12);
+  border-color: rgba(3, 105, 161, 0.28);
+  color: #0369A1;
+}
+
+.bento-daylight .ae-dd-num--violet {
+  background: rgba(109, 40, 217, 0.12);
+  border-color: rgba(109, 40, 217, 0.28);
+  color: #6D28D9;
+}
+
+.bento-daylight .ae-status-badge.is-live {
+  background: rgba(5, 150, 105, 0.12);
+  border-color: rgba(4, 120, 87, 0.32);
+  color: #047857;
+}
+
+.bento-daylight .ae-status-badge.is-verified {
+  background: rgba(3, 105, 161, 0.12);
+  border-color: rgba(3, 105, 161, 0.3);
+  color: #0369A1;
+}
+
+.bento-daylight .ae-status-badge.is-upcoming {
+  background: rgba(109, 40, 217, 0.12);
+  border-color: rgba(109, 40, 217, 0.3);
+  color: #6D28D9;
+}
+
+.bento-daylight .ae-card-icon {
+  background: rgba(5, 150, 105, 0.12);
+  border-color: rgba(4, 120, 87, 0.28);
+  color: #047857;
+}
+
+.bento-daylight .ae-card-icon--cyan {
+  background: rgba(3, 105, 161, 0.12);
+  border-color: rgba(3, 105, 161, 0.28);
+  color: #0369A1;
+}
+
+.bento-daylight .ae-card-icon--violet {
+  background: rgba(109, 40, 217, 0.12);
+  border-color: rgba(109, 40, 217, 0.28);
+  color: #6D28D9;
+}
+
+/* Keep nested terminal telemetry dark & crisp inside Daylight cards */
+.bento-daylight .ae-terminal-card,
+.bento-daylight .ae-log-box {
+  --text-primary: #F1F5F9;
+  --text-secondary: #94A3B8;
+  --text-muted: #64748B;
+  --border-hairline: rgba(255, 255, 255, 0.14);
 }

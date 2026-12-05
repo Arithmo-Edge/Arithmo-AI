@@ -564,8 +564,138 @@
       });
     }
 
+    function initBentoSpotlight() {
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        return;
+      }
+      document.querySelectorAll('.bento-card').forEach((card) => {
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+          card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+          card.style.setProperty('--spotlight-opacity', '1');
+        });
+        card.addEventListener('mouseleave', () => {
+          card.style.setProperty('--spotlight-opacity', '0');
+        });
+      });
+    }
+
+    function initGsapChoreography() {
+      if (typeof window.gsap === 'undefined') return;
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        return;
+      }
+
+      const gsap = window.gsap;
+      const ScrollTrigger = window.ScrollTrigger;
+      if (ScrollTrigger) {
+        gsap.registerPlugin(ScrollTrigger);
+      }
+
+      const heroSelectors = [
+        '.ae-hero-pill',
+        '.ae-hero-title',
+        '.ae-hero-sub',
+        '.ae-domain-strip',
+        '.ae-hero-actions',
+        '.ae-router-card',
+        '.ae-hero .ae-kpi-card',
+        '.ae-hero .ae-breakdown-pill',
+        '.ae-hero .ae-charter-banner'
+      ];
+      const heroTargets = [];
+      heroSelectors.forEach((sel) => {
+        document.querySelectorAll(sel).forEach((el) => heroTargets.push(el));
+      });
+
+      if (heroTargets.length > 0) {
+        gsap.from(heroTargets, {
+          y: 28,
+          opacity: 0,
+          duration: 0.75,
+          stagger: 0.08,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity'
+        });
+      }
+
+      if (ScrollTrigger) {
+        document.querySelectorAll('.ae-section-head').forEach((head) => {
+          gsap.from(head, {
+            y: 22,
+            opacity: 0,
+            duration: 0.65,
+            ease: 'power3.out',
+            clearProps: 'transform,opacity',
+            scrollTrigger: {
+              trigger: head,
+              start: 'top 88%',
+              once: true
+            }
+          });
+        });
+
+        document.querySelectorAll('.bento-grid').forEach((grid) => {
+          if (grid.closest('.ae-hero') || grid.closest('[hidden]') || grid.closest('[role="tabpanel"]')) {
+            return;
+          }
+          const cards = Array.from(grid.children).filter((child) => {
+            return !child.hasAttribute('hidden')
+              && !child.classList.contains('ae-engine-card')
+              && !child.classList.contains('ae-legal-card');
+          });
+          if (cards.length === 0) return;
+
+          gsap.from(cards, {
+            y: 26,
+            opacity: 0,
+            duration: 0.68,
+            stagger: 0.07,
+            ease: 'power3.out',
+            clearProps: 'transform,opacity',
+            scrollTrigger: {
+              trigger: grid,
+              start: 'top 86%',
+              once: true
+            }
+          });
+        });
+      }
+
+      document.querySelectorAll('[data-count-target]').forEach((el) => {
+        const target = Number(el.getAttribute('data-count-target'));
+        if (Number.isNaN(target)) return;
+        const prefix = el.getAttribute('data-count-prefix') || '';
+        const suffix = el.getAttribute('data-count-suffix') || '';
+        const decimals = Number(el.getAttribute('data-count-decimals') || 0);
+        const counter = { val: 0 };
+        const animConfig = {
+          val: target,
+          duration: 1.3,
+          ease: 'power2.out',
+          onUpdate: () => {
+            const formatted = decimals > 0
+              ? counter.val.toFixed(decimals)
+              : Math.round(counter.val).toLocaleString();
+            el.textContent = `${prefix}${formatted}${suffix}`;
+          }
+        };
+        if (ScrollTrigger && !el.closest('.ae-hero')) {
+          animConfig.scrollTrigger = {
+            trigger: el,
+            start: 'top 90%',
+            once: true
+          };
+        }
+        gsap.to(counter, animConfig);
+      });
+    }
+
     enhanceJsonTerminals();
     syncRangeSliders();
+    initBentoSpotlight();
+    initGsapChoreography();
 
     window.ArithmoShell = {
       openSearch: openSearchModal,

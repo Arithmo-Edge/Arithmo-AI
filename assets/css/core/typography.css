@@ -29,16 +29,16 @@
 }
 
 .ae-section-title {
-  font-size: clamp(1.55rem, 2.5vw, 2.1rem);
+  font-size: clamp(1.65rem, 2.8vw, 2.5rem);
   font-weight: 700;
-  line-height: 1.18;
-  letter-spacing: -0.025em;
+  line-height: 1.15;
+  letter-spacing: -0.028em;
   color: var(--text-primary);
   text-wrap: balance;
 }
 
 .ae-section-sub {
-  font-size: 0.96rem;
+  font-size: clamp(0.925rem, 1vw, 1.05rem);
   color: var(--text-secondary);
   max-width: 68ch;
   margin-top: 8px;
@@ -132,22 +132,7 @@
   border-radius: 50%;
   border: 1px solid currentColor;
   opacity: 0.7;
-  animation: ae-pulse-ring 2s var(--ease-settle) infinite;
-}
-
-@keyframes ae-pulse-ring {
-  0% {
-    transform: scale(0.75);
-    opacity: 0.75;
-  }
-  70% {
-    transform: scale(1.85);
-    opacity: 0;
-  }
-  100% {
-    transform: scale(1.85);
-    opacity: 0;
-  }
+  animation: pulseRing 2s var(--ease-settle) infinite;
 }
 
 .ae-glow-dot {

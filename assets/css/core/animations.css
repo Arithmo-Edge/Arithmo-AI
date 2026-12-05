@@ -1,0 +1,138 @@
+/* ==========================================================================
+   Arithmo-Edge · AI Core — Ambient Keyframes, SVG Flow & Glass Sheen
+   ========================================================================== */
+
+@keyframes auroraFloat {
+  0% {
+    transform: translate3d(-2%, -1%, 0) scale(1);
+    opacity: 0.78;
+  }
+  50% {
+    transform: translate3d(2%, 2.5%, 0) scale(1.04);
+    opacity: 0.96;
+  }
+  100% {
+    transform: translate3d(-1%, 1%, 0) scale(0.98);
+    opacity: 0.84;
+  }
+}
+
+@keyframes pulseRing {
+  0% {
+    transform: scale(0.75);
+    opacity: 0.78;
+  }
+  70% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}
+
+@keyframes dataFlowDash {
+  0% {
+    stroke-dashoffset: 64;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes glassSheen {
+  0% {
+    transform: translateX(-140%) skewX(-22deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.55;
+  }
+  80% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translateX(180%) skewX(-22deg);
+    opacity: 0;
+  }
+}
+
+/* SVG Routing Energy Flow Connectors */
+.ae-flow-connector {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 0;
+  pointer-events: none;
+}
+
+.ae-flow-svg {
+  display: block;
+  width: 100%;
+  height: 18px;
+  overflow: visible;
+}
+
+.ae-flow-track {
+  fill: none;
+  stroke: rgba(148, 163, 184, 0.22);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+.ae-flow-pulse {
+  fill: none;
+  stroke: var(--accent-mint);
+  stroke-width: 2.25;
+  stroke-linecap: round;
+  stroke-dasharray: 10 22;
+  animation: dataFlowDash 2.1s linear infinite;
+  filter: drop-shadow(0 0 6px rgba(52, 211, 153, 0.55));
+}
+
+.ae-flow-pulse--cyan {
+  stroke: var(--accent-sky);
+  filter: drop-shadow(0 0 6px rgba(56, 189, 248, 0.55));
+}
+
+.ae-flow-pulse--violet {
+  stroke: var(--accent-lavender);
+  filter: drop-shadow(0 0 6px rgba(167, 139, 250, 0.55));
+}
+
+/* Primary Glass Button Sheen */
+.ae-btn-primary {
+  position: relative;
+  overflow: hidden;
+}
+
+.ae-btn-primary::after {
+  content: "";
+  position: absolute;
+  top: -10%;
+  bottom: -10%;
+  left: 0;
+  width: 44%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.42) 50%,
+    transparent 100%
+  );
+  transform: translateX(-140%) skewX(-22deg);
+  pointer-events: none;
+}
+
+.ae-btn-primary:hover::after {
+  animation: glassSheen 0.85s var(--ease-spring) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ae-flow-pulse,
+  .ae-btn-primary:hover::after {
+    animation: none !important;
+  }
+}
