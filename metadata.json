@@ -1,0 +1,6 @@
+{
+  "name": "Arithmo-Edge · AI Core",
+  "description": "42-Engine Hybrid Neural & Symbolic AI Core documentation, routing pipeline, QPRT-4 integrity guardians, and quota governance for Arithmo-Edge.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
