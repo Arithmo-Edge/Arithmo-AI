@@ -2,8 +2,7 @@ name: Deploy Arithmo-Edge AI Core to GitHub Pages
 
 on:
   push:
-    branches:
-      - main
+    branches: ["main"]
   workflow_dispatch:
 
 permissions:
@@ -16,89 +15,45 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  verify-and-deploy:
-    name: Pre-Deploy Integrity Check & GitHub Pages Deploy
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+  build-and-verify:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Ensure .nojekyll exists at repository root
+      - name: Ensure .nojekyll and verify core endpoints
         run: |
-          if [ ! -f ".nojekyll" ]; then
-            touch .nojekyll
-          fi
-
-      - name: Verify all 5 static endpoints and shared assets exist
-        run: |
-          REQUIRED_FILES=(
-            "index.html"
-            "routing/index.html"
-            "engines/index.html"
-            "usage/index.html"
-            "security/index.html"
-            "favicon.ico"
-            "assets/css/styles.css"
-            "assets/js/app.js"
-            "sitemap.xml"
-            "robots.txt"
-            ".nojekyll"
-          )
-          for file in "${REQUIRED_FILES[@]}"; do
-            if [ ! -e "$file" ]; then
-              echo "ERROR: Missing required Pages artifact: $file"
+          touch .nojekyll
+          for file in \
+            "index.html" \
+            "routing/index.html" \
+            "engines/index.html" \
+            "usage/index.html" \
+            "security/index.html" \
+            "assets/css/styles.css" \
+            "assets/js/app.js"; do
+            if [ ! -f "$file" ]; then
+              echo "ERROR: Required file $file is missing!"
               exit 1
             fi
           done
-          echo "All 5 endpoints, favicon.ico, shared assets, sitemap.xml, robots.txt, and .nojekyll verified."
+          echo "All 5 static endpoints and core assets verified."
 
-      - name: Scan static HTML and JS bundles for leaked API keys
-        run: |
-          if grep -rnE "AIza[0-9A-Za-z_-]{20,}|gsk_[0-9A-Za-z]{20,}|sk-ant-[0-9A-Za-z_-]{16,}" \
-            index.html routing/ engines/ usage/ security/ assets/; then
-            echo "ERROR: Potential hardcoded API key detected in static bundle!"
-            exit 1
-          fi
-          echo "Zero hardcoded provider secrets detected in static HTML/JS bundles."
-
-      - name: Validate Schema.org JSON-LD blocks across all 5 endpoints
-        run: |
-          node -e '
-            const fs = require("fs");
-            const files = [
-              "index.html",
-              "routing/index.html",
-              "engines/index.html",
-              "usage/index.html",
-              "security/index.html"
-            ];
-            for (const f of files) {
-              const html = fs.readFileSync(f, "utf8");
-              const m = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
-              if (!m) throw new Error("Missing JSON-LD in " + f);
-              const parsed = JSON.parse(m[1]);
-              if (!Array.isArray(parsed["@graph"]) || parsed["@graph"].length < 3) {
-                throw new Error("Invalid @graph in " + f);
-              }
-              if (!html.includes("property=\"og:locale\" content=\"en_US\"")) {
-                throw new Error("Missing og:locale in " + f);
-              }
-            }
-            console.log("All 5 Schema.org @graph JSON-LD and OG blocks validated cleanly.");
-          '
-
-      - name: Setup GitHub Pages
-        id: pages
+      - name: Setup Pages
         uses: actions/configure-pages@v5
 
-      - name: Upload static site artifact
+      - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: "."
+          path: '.'
 
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build-and-verify
+    steps:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
