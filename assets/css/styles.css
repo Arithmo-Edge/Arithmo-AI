@@ -2010,6 +2010,269 @@ h1, h2, h3, h4, p {
   color: var(--text-muted);
 }
 
+/* ==========================================================================
+   Routing & Math Page Components
+   ========================================================================== */
+
+.ae-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 28px;
+}
+
+@media (max-width: 960px) {
+  .ae-kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .ae-kpi-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.ae-kpi-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 18px 20px;
+}
+
+.ae-kpi-val {
+  font-family: var(--font-mono);
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--accent-emerald);
+  margin-bottom: 4px;
+}
+
+.ae-kpi-val--cyan {
+  color: var(--accent-cyan);
+}
+
+.ae-kpi-val--violet {
+  color: var(--accent-violet);
+}
+
+.ae-kpi-label {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+}
+
+.ae-scenario-list {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+@media (max-width: 1080px) {
+  .ae-scenario-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .ae-scenario-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+.ae-scenario-btn {
+  text-align: left;
+  padding: 14px;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: border-color var(--duration-fast) var(--ease-settle),
+    background-color var(--duration-fast) var(--ease-settle);
+}
+
+.ae-scenario-btn:hover {
+  border-color: var(--border-strong);
+  background-color: var(--bg-elevated);
+}
+
+.ae-scenario-btn.is-active {
+  border-color: var(--accent-emerald);
+  background-color: rgba(16, 185, 129, 0.08);
+}
+
+.ae-scenario-badge {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--accent-emerald);
+}
+
+.ae-scenario-text {
+  font-size: 0.8rem;
+  color: var(--text-primary);
+  line-height: 1.4;
+}
+
+.ae-stepper-nodes {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+@media (max-width: 1024px) {
+  .ae-stepper-nodes {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .ae-stepper-nodes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.ae-step-card {
+  padding: 14px;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-canvas);
+  border: 1px solid var(--border-subtle);
+  opacity: 0.45;
+  transition: opacity var(--duration-fast) var(--ease-settle),
+    border-color var(--duration-fast) var(--ease-settle),
+    background-color var(--duration-fast) var(--ease-settle);
+}
+
+.ae-step-card.is-active {
+  opacity: 1;
+  border-color: var(--accent-emerald);
+  background-color: rgba(16, 185, 129, 0.09);
+}
+
+.ae-step-card.is-active[data-tone="cyan"] {
+  border-color: var(--accent-cyan);
+  background-color: rgba(6, 182, 212, 0.09);
+}
+
+.ae-step-card.is-active[data-tone="violet"] {
+  border-color: var(--accent-violet);
+  background-color: rgba(139, 92, 246, 0.1);
+}
+
+.ae-log-box {
+  background-color: var(--bg-canvas);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ae-log-line {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+/* BigInt Offload Lab */
+.ae-bigint-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 24px;
+  align-items: stretch;
+}
+
+@media (max-width: 900px) {
+  .ae-bigint-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.ae-input-group {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.ae-text-input {
+  flex: 1 1 240px;
+  min-height: 44px;
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-canvas);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 0.94rem;
+}
+
+.ae-text-input:focus {
+  outline: none;
+  border-color: var(--accent-emerald);
+}
+
+/* 6 Routing Layer Cards (2x3 Grid) */
+.ae-layer-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+@media (max-width: 960px) {
+  .ae-layer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .ae-layer-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.ae-layer-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+/* 4-Stage Edge Flow Diagram */
+.ae-edge-flow {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+@media (max-width: 900px) {
+  .ae-edge-flow {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 540px) {
+  .ae-edge-flow {
+    grid-template-columns: 1fr;
+  }
+}
+
+.ae-edge-stage {
+  background-color: var(--bg-canvas);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 16px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

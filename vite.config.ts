@@ -37,6 +37,13 @@ export default defineConfig(() => {
               fs.copyFileSync(srcFile, destFile);
             }
           }
+          for (const subPage of ['routing', 'engines', 'usage', 'security']) {
+            const srcSub = path.resolve(__dirname, subPage);
+            const destSub = path.resolve(distDir, subPage);
+            if (fs.existsSync(distDir) && fs.existsSync(srcSub)) {
+              fs.cpSync(srcSub, destSub, {recursive: true, force: true});
+            }
+          }
         },
       },
     ],
