@@ -1,4 +1,4 @@
-# Arithmo-Edge · AI Core (`arithmo-edge.github.io/arithmo-ai/`)
+# Arithmo-Edge · AI Core 
 
 Official interactive architecture documentation and technical specification showcase for the **42-Engine Hybrid Neural & Symbolic AI Core** powering **Olympiad Edge**.
 
