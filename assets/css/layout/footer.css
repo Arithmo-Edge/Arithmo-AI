@@ -1,0 +1,111 @@
+/* ==========================================================================
+   Arithmo-Edge · AI Core — 4-Column Footer Sitemap
+   ========================================================================== */
+
+.ae-footer {
+  position: relative;
+  background-color: var(--bg-band);
+  border-top: 1px solid transparent;
+  padding: 56px 0 36px;
+}
+
+.ae-footer::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(52, 211, 153, 0.25) 28%,
+    rgba(56, 189, 248, 0.25) 55%,
+    rgba(167, 139, 250, 0.22) 78%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+.ae-footer-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1fr;
+  gap: 40px;
+}
+
+@media (max-width: 959px) {
+  .ae-footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px;
+  }
+}
+
+@media (max-width: 560px) {
+  .ae-footer-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+}
+
+.ae-footer-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.ae-footer-desc {
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  max-width: 34ch;
+  margin-bottom: 14px;
+}
+
+.ae-footer-founders {
+  font-size: 0.8125rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.ae-footer-handle {
+  font-family: var(--font-mono);
+  color: var(--accent-mint);
+  font-size: 0.78rem;
+}
+
+.ae-footer-col-title {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 14px;
+}
+
+.ae-footer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.ae-footer-link {
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+  transition: color var(--duration-fast) var(--ease-settle);
+}
+
+.ae-footer-link:hover {
+  color: var(--accent-mint);
+}
+
+.ae-footer-bottom {
+  margin-top: 40px;
+  padding-top: 22px;
+  border-top: 1px solid var(--border-hairline);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}

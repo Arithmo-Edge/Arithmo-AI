@@ -1,0 +1,175 @@
+/* ==========================================================================
+   Arithmo-Edge · AI Core — Typography, Headings & Status Indicators
+   ========================================================================== */
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.ae-anchor-alias {
+  display: block;
+  height: 0;
+  width: 0;
+  overflow: hidden;
+  scroll-margin-top: 96px;
+}
+
+.ae-section-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--accent-mint);
+  margin-bottom: 8px;
+  letter-spacing: 0.06em;
+}
+
+.ae-section-title {
+  font-size: clamp(1.55rem, 2.5vw, 2.1rem);
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+  color: var(--text-primary);
+  text-wrap: balance;
+}
+
+.ae-section-sub {
+  font-size: 0.96rem;
+  color: var(--text-secondary);
+  max-width: 68ch;
+  margin-top: 8px;
+}
+
+.ae-hero-gradient {
+  background: var(--hero-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.ae-group-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 14px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.ae-group-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.015em;
+}
+
+.ae-group-desc {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  margin-top: 4px;
+}
+
+.ae-group-count {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--accent-mint);
+  white-space: nowrap;
+}
+
+/* Status Badges & Animated Pulse Dots */
+.ae-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.ae-status-badge.is-live {
+  color: var(--accent-mint);
+  background: rgba(16, 185, 129, 0.14);
+  border: 1px solid rgba(52, 211, 153, 0.34);
+}
+
+.ae-status-badge.is-verified {
+  color: var(--accent-sky);
+  background: rgba(56, 189, 248, 0.14);
+  border: 1px solid rgba(56, 189, 248, 0.34);
+}
+
+.ae-status-badge.is-upcoming {
+  color: var(--accent-lavender);
+  background: rgba(167, 139, 250, 0.15);
+  border: 1px solid rgba(167, 139, 250, 0.36);
+}
+
+.ae-pulse-dot {
+  position: relative;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: currentColor;
+  flex-shrink: 0;
+  box-shadow: 0 0 10px currentColor;
+}
+
+.ae-pulse-dot::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  border: 1px solid currentColor;
+  opacity: 0.7;
+  animation: ae-pulse-ring 2s var(--ease-settle) infinite;
+}
+
+@keyframes ae-pulse-ring {
+  0% {
+    transform: scale(0.75);
+    opacity: 0.75;
+  }
+  70% {
+    transform: scale(1.85);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.85);
+    opacity: 0;
+  }
+}
+
+.ae-glow-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--accent-mint);
+  box-shadow: 0 0 9px var(--accent-mint);
+  flex-shrink: 0;
+}
+
+.ae-glow-dot--cyan {
+  background-color: var(--accent-sky);
+  box-shadow: 0 0 9px var(--accent-sky);
+}
+
+.ae-glow-dot--violet {
+  background-color: var(--accent-lavender);
+  box-shadow: 0 0 9px var(--accent-lavender);
+}
+
+.ae-glow-dot--gold {
+  background-color: var(--accent-gold);
+  box-shadow: 0 0 9px var(--accent-gold);
+}

@@ -1,0 +1,180 @@
+/* ==========================================================================
+   Arithmo-Edge · AI Core — Borderless Hairline Tables & Smooth FAQ Accordions
+   ========================================================================== */
+
+.ae-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: none;
+  border-top: 1px solid var(--border-hairline);
+  border-bottom: 1px solid var(--border-hairline);
+  border-radius: 0;
+  background: transparent;
+  margin-bottom: 28px;
+}
+
+.ae-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 680px;
+  text-align: left;
+  font-size: 0.875rem;
+}
+
+.ae-table th {
+  padding: 13px 16px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  background: rgba(17, 29, 44, 0.42);
+  border-bottom: 1px solid var(--border-hairline);
+  white-space: nowrap;
+}
+
+.ae-table td {
+  padding: 16px;
+  border-bottom: 1px solid var(--border-hairline);
+  color: var(--text-secondary);
+  vertical-align: middle;
+  transition: background-color var(--duration-fast) var(--ease-settle);
+}
+
+.ae-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.ae-table tbody tr:hover td {
+  background-color: rgba(56, 189, 248, 0.055);
+}
+
+.ae-table-tier {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+/* Vibrant Risk & Latency Pills */
+.ae-risk-pill,
+.ae-latency-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 11px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.ae-risk-pill--cyan {
+  color: var(--accent-sky);
+  background: var(--accent-cyan-soft);
+  border: 1px solid rgba(56, 189, 248, 0.34);
+}
+
+.ae-risk-pill--emerald {
+  color: var(--accent-mint);
+  background: var(--accent-emerald-soft);
+  border: 1px solid rgba(52, 211, 153, 0.34);
+}
+
+.ae-risk-pill--violet {
+  color: var(--accent-lavender);
+  background: var(--accent-violet-soft);
+  border: 1px solid rgba(167, 139, 250, 0.36);
+}
+
+.ae-latency-pill {
+  color: var(--text-primary);
+  background: rgba(17, 29, 44, 0.78);
+  border: 1px solid var(--border-hairline);
+}
+
+/* Sleek Hairline FAQ Accordions */
+.ae-faq-list {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--border-hairline);
+}
+
+.ae-faq-item {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--border-hairline);
+  border-radius: 0;
+  overflow: hidden;
+  transition: background-color var(--duration-fast) var(--ease-settle);
+}
+
+.ae-faq-item.is-open {
+  background: linear-gradient(
+    90deg,
+    rgba(52, 211, 153, 0.065) 0%,
+    rgba(56, 189, 248, 0.03) 55%,
+    transparent 100%
+  );
+}
+
+.ae-faq-trigger {
+  width: 100%;
+  padding: 20px 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  text-align: left;
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  transition: color var(--duration-fast) var(--ease-settle);
+}
+
+.ae-faq-trigger:hover {
+  color: #FFFFFF;
+}
+
+.ae-faq-item.is-open .ae-faq-trigger {
+  color: var(--accent-mint);
+}
+
+.ae-faq-chevron {
+  width: 18px;
+  height: 18px;
+  color: var(--accent-sky);
+  flex-shrink: 0;
+  transition: transform var(--duration-normal) var(--ease-settle),
+    color var(--duration-fast) var(--ease-settle);
+}
+
+.ae-faq-item.is-open .ae-faq-chevron {
+  color: var(--accent-mint);
+  transform: rotate(180deg);
+}
+
+.ae-faq-panel {
+  display: none;
+  padding: 0 6px 20px;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  line-height: 1.68;
+  max-width: 78ch;
+}
+
+.ae-faq-item.is-open .ae-faq-panel {
+  display: block;
+  animation: ae-faq-reveal 220ms var(--ease-settle) both;
+}
+
+@keyframes ae-faq-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
