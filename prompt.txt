@@ -1,16 +1,20 @@
-Apply a targeted Mobile Responsiveness, Stacked Table & Exclusive FAQ Accordion Polish across all 5 pages (index.html, routing/, engines/, usage/, security/) and our modular CSS/JS (assets/css/components/tables-accordion.css, assets/css/layout/sections.css, assets/js/app.js):
-Responsive Mobile Tables -> Clean Stacked Card Layout (<768px):
-Ensure zero horizontal table scrolling on small screens. Below 768px, transform every <table> into a clean, vertical non-grid stacked block layout (display: block; for table, thead, tbody, tr, td):
-Hide <thead> (position: absolute; clip: rect(0 0 0 0);).
-Render each <tr> as a distinct frosted glass card (margin-bottom: 1rem; padding: 1rem; border-radius: 12px; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.12);).
-Render each <td> as a clean two-column flex row (display: flex; justify-content: space-between; align-items: flex-start; gap: 0.75rem; padding: 0.45rem 0; border-bottom: 1px solid rgba(255, 255, 255, 0.06);) displaying its column label automatically via td::before { content: attr(data-label); font-weight: 600; color: #94A3B8; font-size: 0.8rem; text-transform: uppercase; } (add matching data-label="..." attributes to every <td> across all pages).
-Exclusive Single-Open Glass FAQ Accordion (assets/css/components/tables-accordion.css & assets/js/app.js):
-Strict One-Open-At-A-Time Logic (app.js): Clicking any FAQ item automatically closes all other open FAQ items (aria-expanded="false") before smoothly expanding the clicked item (aria-expanded="true").
-Elevated Hybrid Glass Styling: Replace plain full-width dark strips with spaced glassmorphic FAQ cards (gap: 0.75rem; border-radius: 14px; border: 1px solid rgba(255, 255, 255, 0.1);), a numbered circular emerald/cyan badge (01–06), a smooth rotating + / × icon pill, an emerald left accent border + subtle luminous background glow when open, and smooth grid-template-rows: 0fr -> 1fr height animation.
-100% Bulletproof Responsiveness (360px to 1920px) Across All 5 Pages:
-Enforce overflow-x: clip; on html, body and min-width: 0; on all Bento grid children and <pre>/<code> JSON telemetry blocks (overflow-x: auto; max-width: 100%;) so long strings never push mobile viewports wider than 100vw.
-Stack all multi-column Bento grids (col-span-7, col-span-5, col-span-6, col-span-4) cleanly to 1fr single-column below 768px, and ensure all simulator buttons, range sliders, and filter pills wrap cleanly with 44px minimum touch targets.
-Output the updated assets/css/components/tables-accordion.css, assets/css/layout/sections.css, the exclusive FAQ + responsive helper updates in assets/js/app.js, and any data-label table updates across the HTML files.
+Apply a targeted **Mobile Responsiveness, Stacked Table & Exclusive FAQ Accordion Polish** across all 5 pages (`index.html`, `routing/`, `engines/`, `usage/`, `security/`) and our modular CSS/JS (`assets/css/components/tables-accordion.css`, `assets/css/layout/sections.css`, `assets/js/app.js`):
+
+1. **Responsive Mobile Tables -> Clean Stacked Card Layout (`<768px`):**
+   - Ensure **zero horizontal table scrolling** on small screens. Below `768px`, transform every `<table>` into a clean, vertical non-grid stacked block layout (`display: block;` for `table`, `thead`, `tbody`, `tr`, `td`):
+     - Hide `<thead>` (`position: absolute; clip: rect(0 0 0 0);`).
+     - Render each `<tr>` as a distinct frosted glass card (`margin-bottom: 1rem; padding: 1rem; border-radius: 12px; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.12);`).
+     - Render each `<td>` as a clean two-column flex row (`display: flex; justify-content: space-between; align-items: flex-start; gap: 0.75rem; padding: 0.45rem 0; border-bottom: 1px solid rgba(255, 255, 255, 0.06);`) displaying its column label automatically via `td::before { content: attr(data-label); font-weight: 600; color: #94A3B8; font-size: 0.8rem; text-transform: uppercase; }` (add matching `data-label="..."` attributes to every `<td>` across all pages).
+
+2. **Exclusive Single-Open Glass FAQ Accordion (`assets/css/components/tables-accordion.css` & `assets/js/app.js`):**
+   - **Strict One-Open-At-A-Time Logic (`app.js`):** Clicking any FAQ item automatically closes all other open FAQ items (`aria-expanded="false"`) before smoothly expanding the clicked item (`aria-expanded="true"`).
+   - **Elevated Hybrid Glass Styling:** Replace plain full-width dark strips with spaced glassmorphic FAQ cards (`gap: 0.75rem; border-radius: 14px; border: 1px solid rgba(255, 255, 255, 0.1);`), a numbered circular emerald/cyan badge (`01`–`06`), a smooth rotating `+` / `×` icon pill, an emerald left accent border + subtle luminous background glow when open, and smooth `grid-template-rows: 0fr -> 1fr` height animation.
+
+3. **100% Bulletproof Responsiveness (`360px` to `1920px`) Across All 5 Pages:**
+   - Enforce `overflow-x: clip;` on `html, body` and `min-width: 0;` on all Bento grid children and `<pre>`/`<code>` JSON telemetry blocks (`overflow-x: auto; max-width: 100%;`) so long strings never push mobile viewports wider than `100vw`.
+   - Stack all multi-column Bento grids (`col-span-7`, `col-span-5`, `col-span-6`, `col-span-4`) cleanly to `1fr` single-column below `768px`, and ensure all simulator buttons, range sliders, and filter pills wrap cleanly with `44px` minimum touch targets.
+
+Output the updated `assets/css/components/tables-accordion.css`, `assets/css/layout/sections.css`, the exclusive FAQ + responsive helper updates in `assets/js/app.js`, and any `data-label` table updates across the HTML files.
 
 
 
@@ -54,6 +58,8 @@ Enforce a strict **Maximum 3-Column Grid Rule (and Maximum 2-Column Rule for Wid
    - Ensure the `Search 42 Engines & Specs` button and its `Ctrl+K` badge stay completely inside the viewport with `padding-right: clamp(1rem, 2.5vw, 2rem)` on `.navbar-inner` and `white-space: nowrap` on the search trigger.
 
 Output the updated `assets/css/layout/sections.css`, `assets/css/components/cards.css`, `assets/css/layout/navbar.css`, and the updated grid classes in `usage/index.html` and `index.html`.
+
+
 
 
 
