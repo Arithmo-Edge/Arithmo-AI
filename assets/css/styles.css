@@ -3220,6 +3220,206 @@ h1, h2, h3, h4, p {
   border: 1px solid rgba(245, 158, 11, 0.35);
 }
 
+/* Section 5A: GoldenVault Schema v1.2 Pipeline */
+.ae-vault-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 24px;
+  align-items: stretch;
+  margin-bottom: 24px;
+}
+
+@media (max-width: 960px) {
+  .ae-vault-split {
+    grid-template-columns: 1fr;
+  }
+}
+
+.ae-vault-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ae-vault-step-btn {
+  width: 100%;
+  text-align: left;
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-canvas);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transition: border-color var(--duration-fast) var(--ease-settle),
+    background-color var(--duration-fast) var(--ease-settle);
+}
+
+.ae-vault-step-btn:hover {
+  border-color: var(--border-strong);
+}
+
+.ae-vault-step-btn.is-active {
+  border-color: var(--accent-violet);
+  background-color: rgba(139, 92, 246, 0.09);
+}
+
+/* Section 5B: 11-Flag Blackhole Escalation Ladder & 4-Step Appeal */
+.ae-blackhole-panel {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.ae-flag-ladder {
+  display: grid;
+  grid-template-columns: repeat(11, minmax(0, 1fr));
+  gap: 8px;
+}
+
+@media (max-width: 960px) {
+  .ae-flag-ladder {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .ae-flag-ladder {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.ae-flag-btn {
+  min-height: 44px;
+  padding: 8px 4px;
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-canvas);
+  border: 1px solid var(--border-subtle);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-align: center;
+  transition: border-color var(--duration-fast) var(--ease-settle),
+    background-color var(--duration-fast) var(--ease-settle),
+    color var(--duration-fast) var(--ease-settle);
+}
+
+.ae-flag-btn:hover {
+  border-color: var(--border-strong);
+  color: var(--text-primary);
+}
+
+.ae-flag-btn.is-active {
+  border-color: var(--accent-amber);
+  background-color: var(--accent-amber-soft);
+  color: var(--accent-amber);
+}
+
+.ae-flag-btn[data-flag-severity="critical"].is-active {
+  border-color: var(--accent-red);
+  background-color: var(--accent-red-soft);
+  color: var(--accent-red);
+}
+
+.ae-appeal-steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+@media (max-width: 960px) {
+  .ae-appeal-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 540px) {
+  .ae-appeal-steps {
+    grid-template-columns: 1fr;
+  }
+}
+
+.ae-appeal-btn {
+  text-align: left;
+  padding: 14px;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-canvas);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transition: border-color var(--duration-fast) var(--ease-settle),
+    background-color var(--duration-fast) var(--ease-settle);
+}
+
+.ae-appeal-btn:hover {
+  border-color: var(--border-strong);
+}
+
+.ae-appeal-btn.is-active {
+  border-color: var(--accent-cyan);
+  background-color: rgba(6, 182, 212, 0.08);
+}
+
+/* Section 6: 14-Point Legal Compliance Shield */
+.ae-legal-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 18px;
+}
+
+@media (max-width: 1040px) {
+  .ae-legal-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 620px) {
+  .ae-legal-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.ae-legal-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  transition: border-color var(--duration-fast) var(--ease-settle),
+    background-color var(--duration-fast) var(--ease-settle);
+}
+
+.ae-legal-card[hidden] {
+  display: none;
+}
+
+.ae-legal-card:hover {
+  border-color: var(--border-strong);
+  background-color: var(--bg-elevated);
+}
+
+.ae-legal-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border-subtle);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

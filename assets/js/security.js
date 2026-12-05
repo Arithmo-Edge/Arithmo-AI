@@ -478,7 +478,254 @@
     });
     renderSoftPinch();
 
-    // FAQ Accordion hook (ready for Part 2 in Prompt 6B)
+    // ----------------------------------------------------------------------
+    // Section 5A: GoldenVault Schema v1.2 Pipeline & Metadata Toggle
+    // ----------------------------------------------------------------------
+    const VAULT_STEPS = {
+      vault: {
+        kicker: 'STEP 01 · CO-FOUNDERS PRIVATE 5x4 JSON VAULT',
+        title: 'Offline Sealed Problem Bank (5 Arenas x 4 Difficulty Bands)',
+        detail:
+          'Co-Founders Rayaan Tasnim (@rayaantasnim) and Jalees Habib (@jaleeshabib) curate parametric Schema v1.2 seeds inside a private 5x4 JSON Vault—isolated completely from public repositories so zero unplayed problem statements ever leak before T-0.',
+        access: 'Write Access: Co-Founders Only · Zero Public Repo Exposure'
+      },
+      worker: {
+        kicker: 'STEP 02 · READ-ONLY GITHUB PAT + CLOUDFLARE WORKER HYDRATION',
+        title: 'Ephemeral Edge Memory Hydration Without Disk Persistence',
+        detail:
+          'At contest launch, an isolated Cloudflare Worker uses a strictly scoped Read-Only GitHub PAT to stream encrypted problem packets into volatile edge memory, enforcing T-0 release gates and sealed <3 quorum protections.',
+        access: 'Transport: Read-Only Scoped PAT · Volatile Worker RAM Only'
+      },
+      hq: {
+        kicker: 'STEP 03 · SUPREME HEADQUARTERS AI ON SUBSITE #12',
+        title: 'Executive Arbiter Governance (750+ & 1000+ HQ Merit Only)',
+        detail:
+          'E-42 Supreme Headquarters AI on Subsite #12 provides anomaly sweeps, AES-256-GCM Soft-Pinch key escrow inspection, and SymPy Global Rejudge validation strictly for 750+ HQ ELO Chief Arbiters and 1000+ HQ ELO Prime Sovereigns.',
+        access: 'Governance Clearance: 750+ Chief Arbiter & 1000+ Prime Sovereign'
+      }
+    };
+
+    const vaultStepBtns = Array.from(document.querySelectorAll('[data-vault-step]'));
+    const vaultSchemaBtns = Array.from(document.querySelectorAll('[data-vault-schema]'));
+    const vaultStepKicker = document.getElementById('vault-step-kicker');
+    const vaultStepTitle = document.getElementById('vault-step-title');
+    const vaultStepDetail = document.getElementById('vault-step-detail');
+    const vaultStepAccess = document.getElementById('vault-step-access');
+    const vaultSchemaJson = document.getElementById('vault-schema-json');
+
+    let currentVaultStep = 'vault';
+    let currentVaultSchemaMode = 'sanitized';
+
+    function renderVaultPipeline() {
+      const s = VAULT_STEPS[currentVaultStep] || VAULT_STEPS.vault;
+      vaultStepBtns.forEach((btn) => {
+        const on = btn.getAttribute('data-vault-step') === currentVaultStep;
+        btn.classList.toggle('is-active', on);
+        btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+
+      if (vaultStepKicker) vaultStepKicker.textContent = s.kicker;
+      if (vaultStepTitle) vaultStepTitle.textContent = s.title;
+      if (vaultStepDetail) vaultStepDetail.textContent = s.detail;
+      if (vaultStepAccess) vaultStepAccess.textContent = s.access;
+
+      vaultSchemaBtns.forEach((btn) => {
+        const on = btn.getAttribute('data-vault-schema') === currentVaultSchemaMode;
+        btn.classList.toggle('is-active', on);
+        btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+
+      if (vaultSchemaJson) {
+        const payload =
+          currentVaultSchemaMode === 'sanitized'
+            ? {
+                schema_version: 'Schema v1.2',
+                vault_matrix: '5_arenas_x_4_tiers',
+                public_repo_visibility: 'SANITIZED_METADATA_ONLY',
+                unplayed_statements_in_public_repo: 0,
+                arena_slot: 'Number Theory · Band III (1800–2399)',
+                plagioguard_similarity_score: 0.19,
+                sympy_veritas_invariant: 'VERIFIED_EXACT_INTEGER',
+                quorum_seal_minimum: 3,
+                statement_body: '[SEALED_UNTIL_T0_IN_PRIVATE_5X4_VAULT]'
+              }
+            : {
+                schema_version: 'Schema v1.2',
+                hydrated_by: 'Cloudflare Worker (Read-Only GitHub PAT)',
+                subsite_route: 'Subsite #12 · Supreme Headquarters AI',
+                required_clearance: [
+                  '750+ HQ ELO Chief Arbiter',
+                  '1000+ HQ ELO Prime Sovereign (Flag-Immune Governance)'
+                ],
+                runtime_cache: 'VOLATILE_EDGE_RAM_TTL_CONTEST_WINDOW',
+                watermark_engine: 'E-35 StealthWatermark + E-36 ResellerShield',
+                sympy_rejudge_hook: 'enabled',
+                audit_digest_sha256: 'e8c41902b5f7a018d349c7e2214b6a9f'
+              };
+        vaultSchemaJson.textContent = JSON.stringify(payload, null, 2);
+      }
+    }
+
+    vaultStepBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        currentVaultStep = btn.getAttribute('data-vault-step') || 'vault';
+        renderVaultPipeline();
+      });
+    });
+
+    vaultSchemaBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        currentVaultSchemaMode = btn.getAttribute('data-vault-schema') || 'sanitized';
+        renderVaultPipeline();
+      });
+    });
+    renderVaultPipeline();
+
+    // ----------------------------------------------------------------------
+    // Section 5B: 11-Flag Blackhole Escalation & 4-Step Forensic Appeal
+    // ----------------------------------------------------------------------
+    const flagBtns = Array.from(document.querySelectorAll('[data-blackhole-flag]'));
+    const flagBracketEl = document.getElementById('blackhole-flag-bracket');
+    const flagPenaltyEl = document.getElementById('blackhole-flag-penalty');
+    const flagNoteEl = document.getElementById('blackhole-flag-note');
+
+    function getFlagSpec(flagNum) {
+      if (flagNum <= 2) {
+        return {
+          bracket: `Flag ${flagNum} of 11 · Tier I Probation (Flags 1–2)`,
+          penalty: '-5 ELO + 1 Match Nullified',
+          tone: 'var(--accent-amber)',
+          note: 'Early anomaly threshold. Only the affected rated contest match is nullified alongside a deterministic -5 ELO adjustment and telemetry logging.'
+        };
+      }
+      if (flagNum <= 8) {
+        return {
+          bracket: `Flag ${flagNum} of 11 · Tier II Escalation (Flags 3–8)`,
+          penalty: 'Next 2 Matches Nullified',
+          tone: 'var(--accent-amber)',
+          note: 'Repeated cross-round breach pattern triggers prospective unrated containment: the contestant’s next 2 rated matches are automatically nullified.'
+        };
+      }
+      if (flagNum === 9) {
+        return {
+          bracket: 'Flag 9 of 11 · Tier III Critical Threshold (Flag 9)',
+          penalty: 'Next 3 Matches Nullified + Final Warning',
+          tone: 'var(--accent-amber)',
+          note: 'Formal Final Warning issued by QPRT-4 Accountability Engine. The next 3 matches are nullified; any subsequent verified breach locks the account.'
+        };
+      }
+      if (flagNum === 10) {
+        return {
+          bracket: 'Flag 10 of 11 · Tier IV Suspension (Flag 10)',
+          penalty: '30-Day Ban + Hardware Reset',
+          tone: 'var(--accent-red)',
+          note: 'Immediate 30-day rated arena suspension paired with hardware fingerprint reset before re-entry eligibility is restored.'
+        };
+      }
+      return {
+        bracket: 'Flag 11 of 11 · Terminal Blackhole Event (Flag 11)',
+        penalty: 'Permanent Gmail & IP/Device Ban + 7-Day Subsite #11 Appeal Portal',
+        tone: 'var(--accent-red)',
+        note: 'Permanent Gmail, IP, and device blackhole across Olympiad Edge. Read-only access to Subsite #11 Forensic Appeal Portal remains active for 7 days to initiate the 4-Step Appeal & 5-Min Live Video Skill Audit.'
+      };
+    }
+
+    function renderBlackholeFlag(flagNum) {
+      const spec = getFlagSpec(flagNum);
+      flagBtns.forEach((btn) => {
+        const n = Number(btn.getAttribute('data-blackhole-flag'));
+        const on = n === flagNum;
+        btn.classList.toggle('is-active', on);
+        btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      if (flagBracketEl) flagBracketEl.textContent = spec.bracket;
+      if (flagPenaltyEl) {
+        flagPenaltyEl.textContent = spec.penalty;
+        flagPenaltyEl.style.color = spec.tone;
+      }
+      if (flagNoteEl) flagNoteEl.textContent = spec.note;
+    }
+
+    flagBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        renderBlackholeFlag(Number(btn.getAttribute('data-blackhole-flag') || 1));
+      });
+    });
+    renderBlackholeFlag(11);
+
+    const APPEAL_STEPS = {
+      1: {
+        title: 'Step 01 · Subsite #11 Read-Only Forensic Appeal Portal (7-Day Window)',
+        desc: 'Contestants hit with Flag 11 retain strict read-only access to Subsite #11 for 7 calendar days to submit their appeal dossier, ISP outage receipts, and handwritten scratchpad scans.'
+      },
+      2: {
+        title: 'Step 02 · E-42 Headquarters AI & AES-256-GCM Packet Decryption',
+        desc: 'A 750+ HQ ELO Chief Arbiter inspects decrypted AES-256-GCM Soft-Pinch digests (SP-409/412/418), SHA-256 hash chains, and GridShield 30s outage telemetry in Subsite #12.'
+      },
+      3: {
+        title: 'Step 03 · 5-Minute Live Video Skill Audit (Whiteboard Verification)',
+        desc: 'If forensic ambiguity remains, the contestant completes a synchronous 5-minute live video skill audit solving a comparable schema-matched lemma under live Arbiter observation.'
+      },
+      4: {
+        title: 'Step 04 · 1000+ Prime Sovereign Final Binding Verdict',
+        desc: 'A 1000+ HQ ELO Prime Sovereign quorum ratifies the binding outcome: full ELO reinstatement (or GridShield immunity) vs permanent blackhole affirmation under DSA due process.'
+      }
+    };
+
+    const appealBtns = Array.from(document.querySelectorAll('[data-appeal-step]'));
+    const appealTitleEl = document.getElementById('appeal-step-title');
+    const appealDescEl = document.getElementById('appeal-step-desc');
+
+    function renderAppealStep(stepId) {
+      const step = APPEAL_STEPS[stepId] || APPEAL_STEPS[1];
+      appealBtns.forEach((btn) => {
+        const on = Number(btn.getAttribute('data-appeal-step')) === stepId;
+        btn.classList.toggle('is-active', on);
+        btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      if (appealTitleEl) appealTitleEl.textContent = step.title;
+      if (appealDescEl) appealDescEl.textContent = step.desc;
+    }
+
+    appealBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        renderAppealStep(Number(btn.getAttribute('data-appeal-step') || 1));
+      });
+    });
+    renderAppealStep(1);
+
+    // ----------------------------------------------------------------------
+    // Section 6: 14-Point Legal Compliance Shield Filter
+    // ----------------------------------------------------------------------
+    const legalFilterBtns = Array.from(document.querySelectorAll('[data-legal-filter]'));
+    const legalCards = Array.from(document.querySelectorAll('[data-legal-cat]'));
+    const legalCountEl = document.getElementById('legal-count-readout');
+
+    function filterLegalCards(cat) {
+      let visible = 0;
+      legalFilterBtns.forEach((btn) => {
+        const on = btn.getAttribute('data-legal-filter') === cat;
+        btn.classList.toggle('is-active', on);
+        btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      legalCards.forEach((card) => {
+        const match = cat === 'all' || card.getAttribute('data-legal-cat') === cat;
+        card.hidden = !match;
+        if (match) visible += 1;
+      });
+      if (legalCountEl) {
+        legalCountEl.textContent = `Showing ${visible} of 14 Statutory & Fair-Play Protections`;
+      }
+    }
+
+    legalFilterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        filterLegalCards(btn.getAttribute('data-legal-filter') || 'all');
+      });
+    });
+    filterLegalCards('all');
+
+    // FAQ Accordion hook
     const faqItems = Array.from(document.querySelectorAll('.ae-faq-item'));
     faqItems.forEach((item) => {
       const trigger = item.querySelector('.ae-faq-trigger');
