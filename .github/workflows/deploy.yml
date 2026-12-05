@@ -1,5 +1,6 @@
 name: Deploy Arithmo-Edge AI Core to GitHub Pages
 
+
 on:
   push:
     branches: ["main"]
