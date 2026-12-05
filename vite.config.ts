@@ -30,7 +30,7 @@ export default defineConfig(() => {
           if (fs.existsSync(distDir) && fs.existsSync(rootAssets)) {
             fs.cpSync(rootAssets, distRootAssets, {recursive: true, force: true});
           }
-          for (const staticFile of ['shell.html', 'styles.css', 'app.js', 'sitemap.xml', 'robots.txt', '.nojekyll']) {
+          for (const staticFile of ['shell.html', 'styles.css', 'app.js', 'favicon.ico', 'sitemap.xml', 'robots.txt', '.nojekyll']) {
             const srcFile = path.resolve(__dirname, staticFile);
             const destFile = path.resolve(distDir, staticFile);
             if (fs.existsSync(distDir) && fs.existsSync(srcFile)) {

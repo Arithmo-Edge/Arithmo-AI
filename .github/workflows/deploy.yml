@@ -40,6 +40,7 @@ jobs:
             "engines/index.html"
             "usage/index.html"
             "security/index.html"
+            "favicon.ico"
             "assets/css/styles.css"
             "assets/js/app.js"
             "sitemap.xml"
@@ -52,7 +53,7 @@ jobs:
               exit 1
             fi
           done
-          echo "All 5 endpoints, shared assets, sitemap.xml, robots.txt, and .nojekyll verified."
+          echo "All 5 endpoints, favicon.ico, shared assets, sitemap.xml, robots.txt, and .nojekyll verified."
 
       - name: Scan static HTML and JS bundles for leaked API keys
         run: |
