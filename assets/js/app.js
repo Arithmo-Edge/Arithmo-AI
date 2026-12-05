@@ -483,6 +483,90 @@
       }
     });
 
+    function highlightJsonString(raw) {
+      const tokenRe = /"(?:\\.|[^"\\])*"(?=\s*:)|"(?:\\.|[^"\\])*"|\b(?:true|false|null)\b|-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?/g;
+      let out = '';
+      let lastIndex = 0;
+      let match;
+
+      while ((match = tokenRe.exec(raw)) !== null) {
+        if (match.index > lastIndex) {
+          out += `<span class="ae-jp">${escapeHtml(raw.slice(lastIndex, match.index))}</span>`;
+        }
+        const tok = match[0];
+        let cls = 'ae-jn';
+        if (tok.startsWith('"')) {
+          const after = raw.slice(tokenRe.lastIndex);
+          cls = /^\s*:/.test(after) ? 'ae-jk' : 'ae-js';
+        } else if (tok === 'true' || tok === 'false' || tok === 'null') {
+          cls = 'ae-jb';
+        }
+        out += `<span class="${cls}">${escapeHtml(tok)}</span>`;
+        lastIndex = tokenRe.lastIndex;
+      }
+
+      if (lastIndex < raw.length) {
+        out += `<span class="ae-jp">${escapeHtml(raw.slice(lastIndex))}</span>`;
+      }
+      return out;
+    }
+
+    function enhanceJsonTerminals() {
+      const boxes = Array.from(document.querySelectorAll('.ae-json-box'));
+      boxes.forEach((box, idx) => {
+        if (!box.closest('.ae-terminal-card') && box.parentNode) {
+          const wrapper = document.createElement('div');
+          wrapper.className = 'ae-terminal-card';
+          const bar = document.createElement('div');
+          bar.className = 'ae-terminal-bar';
+          const title = box.getAttribute('data-json-title')
+            || (box.id === 'sim-telemetry-json' ? 'edge-proxy-telemetry.json' : `arithmo-envelope-0${idx + 1}.json`);
+          bar.innerHTML = `<div class="ae-terminal-dots" aria-hidden="true"><span class="ae-terminal-dot ae-terminal-dot--red"></span><span class="ae-terminal-dot ae-terminal-dot--amber"></span><span class="ae-terminal-dot ae-terminal-dot--emerald"></span></div><span class="ae-terminal-file">${escapeHtml(title)}</span>`;
+          box.parentNode.insertBefore(wrapper, box);
+          wrapper.appendChild(bar);
+          wrapper.appendChild(box);
+        }
+
+        const renderHighlighted = () => {
+          if (box.dataset.aeRendering === '1') return;
+          if (box.querySelector('.ae-jk, .ae-js, .ae-jn, .ae-jb')) return;
+          const raw = box.textContent || '';
+          if (!raw.trim()) return;
+          box.dataset.aeRendering = '1';
+          try {
+            box.innerHTML = highlightJsonString(raw);
+          } finally {
+            box.dataset.aeRendering = '';
+          }
+        };
+
+        renderHighlighted();
+        const obs = new MutationObserver(() => {
+          if (!box.querySelector('.ae-jk, .ae-js, .ae-jn, .ae-jb')) {
+            renderHighlighted();
+          }
+        });
+        obs.observe(box, { childList: true, characterData: true, subtree: true });
+      });
+    }
+
+    function syncRangeSliders() {
+      document.querySelectorAll('input[type="range"].ae-range').forEach((range) => {
+        const updatePct = () => {
+          const min = Number(range.min || 0);
+          const max = Number(range.max || 100);
+          const val = Number(range.value || 0);
+          const pct = max > min ? ((val - min) / (max - min)) * 100 : 0;
+          range.style.setProperty('--ae-range-pct', `${Math.max(0, Math.min(100, pct)).toFixed(2)}%`);
+        };
+        range.addEventListener('input', updatePct);
+        updatePct();
+      });
+    }
+
+    enhanceJsonTerminals();
+    syncRangeSliders();
+
     window.ArithmoShell = {
       openSearch: openSearchModal,
       closeSearch: closeSearchModal,
