@@ -1,0 +1,62 @@
+Apply a targeted Mobile Responsiveness, Stacked Table & Exclusive FAQ Accordion Polish across all 5 pages (index.html, routing/, engines/, usage/, security/) and our modular CSS/JS (assets/css/components/tables-accordion.css, assets/css/layout/sections.css, assets/js/app.js):
+Responsive Mobile Tables -> Clean Stacked Card Layout (<768px):
+Ensure zero horizontal table scrolling on small screens. Below 768px, transform every <table> into a clean, vertical non-grid stacked block layout (display: block; for table, thead, tbody, tr, td):
+Hide <thead> (position: absolute; clip: rect(0 0 0 0);).
+Render each <tr> as a distinct frosted glass card (margin-bottom: 1rem; padding: 1rem; border-radius: 12px; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.12);).
+Render each <td> as a clean two-column flex row (display: flex; justify-content: space-between; align-items: flex-start; gap: 0.75rem; padding: 0.45rem 0; border-bottom: 1px solid rgba(255, 255, 255, 0.06);) displaying its column label automatically via td::before { content: attr(data-label); font-weight: 600; color: #94A3B8; font-size: 0.8rem; text-transform: uppercase; } (add matching data-label="..." attributes to every <td> across all pages).
+Exclusive Single-Open Glass FAQ Accordion (assets/css/components/tables-accordion.css & assets/js/app.js):
+Strict One-Open-At-A-Time Logic (app.js): Clicking any FAQ item automatically closes all other open FAQ items (aria-expanded="false") before smoothly expanding the clicked item (aria-expanded="true").
+Elevated Hybrid Glass Styling: Replace plain full-width dark strips with spaced glassmorphic FAQ cards (gap: 0.75rem; border-radius: 14px; border: 1px solid rgba(255, 255, 255, 0.1);), a numbered circular emerald/cyan badge (01–06), a smooth rotating + / × icon pill, an emerald left accent border + subtle luminous background glow when open, and smooth grid-template-rows: 0fr -> 1fr height animation.
+100% Bulletproof Responsiveness (360px to 1920px) Across All 5 Pages:
+Enforce overflow-x: clip; on html, body and min-width: 0; on all Bento grid children and <pre>/<code> JSON telemetry blocks (overflow-x: auto; max-width: 100%;) so long strings never push mobile viewports wider than 100vw.
+Stack all multi-column Bento grids (col-span-7, col-span-5, col-span-6, col-span-4) cleanly to 1fr single-column below 768px, and ensure all simulator buttons, range sliders, and filter pills wrap cleanly with 44px minimum touch targets.
+Output the updated assets/css/components/tables-accordion.css, assets/css/layout/sections.css, the exclusive FAQ + responsive helper updates in assets/js/app.js, and any data-label table updates across the HTML files.
+
+
+
+
+
+
+
+Apply a targeted fix to `assets/css/components/modal-search.css`, `assets/css/core/reset.css`, and `assets/css/layout/navbar.css` so all modals (both the **Engine Spec Inspector Modal** and the **`Ctrl+K` Command Search Modal**) have smooth, responsive internal scrolling on every screen size:
+
+1. **Responsive Scrollable Modals (`assets/css/components/modal-search.css`):**
+   - Set the modal backdrop overlay to `position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; padding: clamp(0.75rem, 3vw, 2rem); overflow-y: auto; z-index: 9999;`.
+   - Constrain the modal card container with `width: min(680px, 100%); max-height: calc(100dvh - 2rem); display: flex; flex-direction: column; overflow: hidden;` so it never overflows the viewport vertically or horizontally.
+   - Make the modal body scrollable (`overflow-y: auto; overscroll-behavior: contain; padding: clamp(1rem, 2.5vw, 1.75rem); flex: 1 1 auto;`) while keeping the modal header (with the `ESC` / close button) pinned cleanly at the top.
+   - On small mobile screens (`<640px`), stack the 2-column `SUBSITE NAMESPACE` / `EXECUTION RUNTIME` grid inside the modal into a single `1fr` column so text wraps cleanly without horizontal overflow.
+
+2. **Custom Sleek Emerald/Glass Scrollbars (`assets/css/core/reset.css`):**
+   - Add clean, subtle custom scrollbar styling (`width: 6px; height: 6px;`) for both the page and internal scrollable modals/code blocks (`scrollbar-width: thin; scrollbar-color: rgba(16, 185, 129, 0.35) rgba(255, 255, 255, 0.04);` plus matching `::-webkit-scrollbar` track and `#10B981` hover thumb).
+
+3. **Navbar Right-Edge Breathing Room (`assets/css/layout/navbar.css`):**
+   - Add proper right padding/margin on `.navbar-inner` and `flex-shrink: 0` on the `Ctrl+K` kbd badge so it never touches or clips at the right edge of `1024px–1366px` laptop viewports.
+
+Output the updated `assets/css/components/modal-search.css`, `assets/css/core/reset.css`, and `assets/css/layout/navbar.css`.
+
+
+
+
+
+
+
+
+
+Enforce a strict **Maximum 3-Column Grid Rule (and Maximum 2-Column Rule for Wide/Pricing Cards)** across our entire CSS architecture (`assets/css/layout/sections.css`, `assets/css/components/cards.css`) and all 5 pages (`index.html`, `routing/`, `engines/`, `usage/`, `security/`):
+
+1. **Global Grid Column Caps (`sections.css` & `cards.css`):**
+   - **Strict Max 3 Columns (`repeat(3, minmax(0, 1fr))`):** No grid anywhere on the website may ever render 4 or more columns side-by-side on desktop. Any existing 4-column grid (such as KPI cards, 4-step workflows, or 14-point legal shield cards) must cap at **3 columns max** on desktop (`>=1024px`), **2 columns** on tablet (`640px–1023px`), and **1 column** on mobile (`<640px`).
+   - **Strict Max 2 Columns (`repeat(2, minmax(0, 1fr))`) for Wide Feature & Pricing Cards:**
+     - On `usage/index.html` (Section 2: **Personal Usage Limits — Free, Plus, Pro, Singularity**) and `index.html` (Section 4: **4-Tier Merit & Quota Cards**), use a spacious **2×2 grid (`repeat(2, minmax(0, 1fr))`)** on desktop (`>=768px`) and **1 column** on mobile (`<768px`) so every plan's features have plenty of horizontal room and zero cramped text wrapping.
+     - Apply the same **Max 2 Columns** cap to detailed architecture/routing comparison cards and PAYG store cards.
+
+2. **Navbar Right-Edge Fix (`assets/css/layout/navbar.css`):**
+   - Ensure the `Search 42 Engines & Specs` button and its `Ctrl+K` badge stay completely inside the viewport with `padding-right: clamp(1rem, 2.5vw, 2rem)` on `.navbar-inner` and `white-space: nowrap` on the search trigger.
+
+Output the updated `assets/css/layout/sections.css`, `assets/css/components/cards.css`, `assets/css/layout/navbar.css`, and the updated grid classes in `usage/index.html` and `index.html`.
+
+
+
+
+
+
