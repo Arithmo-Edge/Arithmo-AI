@@ -3,7 +3,7 @@
 
 Official interactive architecture documentation and technical specification showcase for the **42-Engine Hybrid Neural & Symbolic AI Core** powering **Olympiad Edge**.
 
-Live Documentation: **[https://arithmo-edge.github.io/arithmo-ai/](https://arithmo-edge.github.io/arithmo-ai/)**
+Live Documentation: **[https://release.arithmoedge.com/AI/](https://release.arithmoedge.com/AI/)**
 
 ---
 
